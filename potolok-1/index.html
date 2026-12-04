@@ -1,0 +1,1068 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Параметрический потолок №1 · презентация-таймлайн</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: control rail | 3D stage over a plan + profile strip; the engineering sheet overlays the stage. Look: drafting sheet in cool lilac-grey with an iridescent violet/rose accent. */
+:root{--bg:#eeecf4;--surf:#fbfafe;--surf2:#e5e2ee;--ink:#1c1a26;--mut:#656276;--line:#d3cfe1;--acc:#6a4cc4;--acc-ink:#ffffff;--rose:#cc5894;--ice:#3a9cc4;--ok:#2a9566;--warn:#c4800f;--bad:#cc4136;--st1:#f8f5fc;--st2:#d9d3e9;--cv-bg:#f4f2f9;
+--f-d:'Familjen Grotesk',system-ui,sans-serif;--f-b:'Instrument Sans',system-ui,sans-serif;--f-m:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121118;--surf:#1a1923;--surf2:#262434;--ink:#ebe8f5;--mut:#9995ad;--line:#2f2c3f;--acc:#a98cff;--acc-ink:#15111f;--rose:#f08cbc;--ice:#6cc3e6;--ok:#4cc790;--warn:#e6a847;--bad:#f0746a;--st1:#23212f;--st2:#0f0e15;--cv-bg:#17161f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121118;--surf:#1a1923;--surf2:#262434;--ink:#ebe8f5;--mut:#9995ad;--line:#2f2c3f;--acc:#a98cff;--acc-ink:#15111f;--rose:#f08cbc;--ice:#6cc3e6;--ok:#4cc790;--warn:#e6a847;--bad:#f0746a;--st1:#23212f;--st2:#0f0e15;--cv-bg:#17161f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-b);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;flex-direction:column;gap:10px}
+a{color:var(--acc)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;justify-content:space-between}
+h1{font:600 22px/1 var(--f-d);margin:0;letter-spacing:-.01em}
+h1 small{display:block;font:500 11px/1.3 var(--f-m);color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-top:5px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;background:var(--surf2);padding:3px;border-radius:9px}
+.tabs button{border:0;background:none;padding:7px 14px;border-radius:7px;cursor:pointer;color:var(--mut);font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--surf);color:var(--ink);box-shadow:0 1px 2px #0002}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 230px;gap:12px}
+.rail{grid-row:1/3;min-height:0;overflow:auto;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px}
+.stage{position:relative;min-width:0;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 50% 25%,var(--st1),var(--st2))}
+#gl{position:absolute;inset:0}
+#gl canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:12px;bottom:10px;font:500 11px/1.4 var(--f-m);color:var(--mut);background:color-mix(in srgb,var(--surf) 80%,transparent);padding:6px 9px;border-radius:7px;pointer-events:none}
+.hud2{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hud2 button,.btn{border:1px solid var(--line);background:var(--surf);padding:6px 11px;border-radius:7px;cursor:pointer;font-weight:500;font-size:12.5px}
+.btn:hover,.hud2 button:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:600 11px/22px var(--f-m);text-align:center;pointer-events:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
+.legend{position:absolute;left:10px;top:10px;width:min(330px,calc(100% - 20px));max-height:calc(100% - 70px);overflow:auto;background:color-mix(in srgb,var(--surf) 93%,transparent);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.legend ol{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.legend li{display:grid;grid-template-columns:22px 1fr;gap:8px}
+.legend b{font-weight:600}
+.legend .n{width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:600 10.5px/20px var(--f-m);text-align:center}
+.legend .sp{color:var(--mut);font:11.5px/1.35 var(--f-m);display:block}
+.xr{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12.5px}
+.xr input{width:min(240px,40vw)}
+.eng{position:absolute;inset:0;overflow:auto;background:var(--surf);padding:18px max(16px,2.5vw) 28px}
+.eng h2{font:600 18px/1.2 var(--f-d);margin:26px 0 10px}
+.eng h2:first-child{margin-top:0}
+.eng h3{font:600 14px/1.3 var(--f-b);margin:16px 0 6px}
+.eng p,.eng li{max-width:78ch}
+.eng ul,.eng ol{padding-left:20px;margin:6px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.card h3{margin-top:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 10.5px/1.2 var(--f-m);text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+td.v,td.m{font-family:var(--f-m);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font:500 11px/1.6 var(--f-m);border:1px solid currentColor}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+.charts{min-width:0;display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:12px}
+.cv{position:relative;background:var(--cv-bg);border:1px solid var(--line);border-radius:12px;min-height:0;overflow:hidden}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.cv .cap{position:absolute;left:10px;top:7px;font:500 10.5px/1 var(--f-m);text-transform:uppercase;letter-spacing:.07em;color:var(--mut);pointer-events:none;z-index:1}
+details{border-bottom:1px solid var(--line)}
+details:last-of-type{border-bottom:0}
+summary{cursor:pointer;padding:11px 0;font:600 13.5px var(--f-d);list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--mut);font-family:var(--f-m)}
+details[open] summary::after{content:"−"}
+.g{display:grid;gap:9px;padding:2px 0 14px}
+.f{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.f label{font-size:12.5px;color:var(--mut)}
+.f output{font:500 12px var(--f-m);font-variant-numeric:tabular-nums}
+.f input[type=range]{grid-column:1/3;width:100%;accent-color:var(--acc);margin:0}
+.f select,.f input[type=text],.f textarea{grid-column:1/3;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:12.5px}
+.f textarea,.f input[type=text]{font-family:var(--f-m);font-size:12px}
+.f.ck{grid-template-columns:auto 1fr;justify-content:start}
+.f.ck label{color:var(--ink)}
+.err{font:11.5px var(--f-m);color:var(--bad);min-height:1em}
+.hint{font-size:11.5px;color:var(--mut);margin:0}
+.ext{display:grid;grid-template-columns:62px repeat(4,minmax(0,1fr)) 24px;gap:4px;align-items:center}
+.ext input,.ext select{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:4px 4px;font:11.5px var(--f-m)}
+.ext button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px}
+.ext .h{font:500 9.5px var(--f-m);color:var(--mut);text-transform:uppercase}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+#json{width:100%;height:90px;font:11px var(--f-m);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.hud{max-width:calc(100% - 24px)}
+.gz{display:flex;gap:6px;flex-wrap:wrap}
+.gz[hidden]{display:none}
+.hud2 button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.cv canvas{touch-action:none}
+.flist{display:grid;gap:4px;margin-top:2px}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) 30px;gap:4px}
+.fsel{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--bg);padding:7px 10px;border-radius:7px;cursor:pointer;font-size:12.5px;min-width:0}
+.fsel i{width:10px;height:10px;border-radius:50%;flex:none}
+.frow.on .fsel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
+.fdel{border:1px solid var(--line);background:var(--bg);border-radius:7px;cursor:pointer;color:var(--mut)}
+.fdel:hover{color:var(--bad);border-color:var(--bad)}
+.fed{display:grid;gap:9px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.hl{font:500 10.5px var(--f-m);color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
+.pt{display:grid;grid-template-columns:54px repeat(3,minmax(0,1fr));gap:4px;align-items:center}
+.pt input{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:4px;font:11.5px var(--f-m)}
+.pt .btn{padding:4px 6px;font-size:11.5px}
+.pt.on .btn{border-color:var(--acc);color:var(--acc)}
+
+.app{grid-template-rows:minmax(0,1fr) 170px}
+.f.live{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px;background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.tlbar{flex:none;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 18px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;user-select:none}
+.tlhead{display:flex;align-items:baseline;gap:14px;min-width:0}
+.tlnum{font:600 12px/1 var(--f-m);color:var(--acc);letter-spacing:.08em}
+.tltitle{font:600 22px/1.1 var(--f-d)}
+.tltext{grid-column:1/2;color:var(--mut);font-size:14px;line-height:1.4;min-height:2.8em}
+.tlbtns{grid-row:1/3;grid-column:2;align-self:center;display:flex;gap:8px;align-items:center}
+.tlxr{border:1px solid var(--acc);background:var(--surf);color:var(--acc);font:600 14px/1 var(--f-b);padding:13px 16px;border-radius:10px;cursor:pointer}
+.tlplay{border:0;background:var(--acc);color:var(--acc-ink);font:600 15px/1 var(--f-b);padding:14px 22px;border-radius:10px;cursor:pointer;min-width:150px}
+.tltrack{grid-column:1/3;position:relative;height:64px;margin-top:4px}
+.tlrail{position:absolute;left:0;right:0;top:34px;height:14px;border-radius:7px;background:var(--surf2);overflow:hidden}
+.tlfill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--acc),var(--rose));border-radius:7px}
+#tl{position:absolute;left:0;right:0;top:22px;width:100%;height:38px;margin:0;opacity:0;cursor:grab;z-index:2}
+#tlTicks{position:absolute;inset:0 0 30px 0}
+.tick{position:absolute;top:0;height:30px;border:0;border-left:1px solid var(--line);background:none;padding:0 6px;text-align:left;cursor:pointer;color:var(--mut);font:500 11.5px/1.15 var(--f-b);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;gap:5px;align-items:center}
+.tick i{font:600 10px/1 var(--f-m);font-style:normal;opacity:.7}
+.tick.on{color:var(--ink);font-weight:600}
+.tick.on i{color:var(--acc);opacity:1}
+.knob{position:absolute;top:27px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--surf);border:3px solid var(--acc);box-shadow:0 2px 8px #0003;pointer-events:none}
+
+@media (max-width:900px){
+ html,body{height:auto}
+ .app{display:flex;flex-direction:column}
+ .rail{order:3;overflow:visible}
+ .stage{height:62vh;min-height:380px;flex:none}
+ .charts{height:230px;flex:none;order:2}
+ .legend{max-height:46%}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<header class="bar">
+ <h1>Параметрический потолок<small>Студенческая работа №1 · гексагональная сеть · презентация проекта</small></h1>
+ <nav class="tabs" id="tabs" aria-label="Виды">
+  <button data-v="overview" aria-selected="true">Общий вид</button>
+  <button data-v="fragment" aria-selected="false">Фрагмент</button>
+  <button data-v="fastening" aria-selected="false">Крепление</button>
+  <button data-v="fields" aria-selected="false">Поля</button>
+  <button data-v="engineering" aria-selected="false">Инженерия</button>
+ </nav>
+</header>
+<main class="app">
+ <aside class="rail" id="rail" aria-label="Параметры"></aside>
+ <section class="stage" id="stage">
+  <div id="gl"></div>
+  <div id="pins"></div>
+  <div class="hud" id="hud"></div>
+  <div class="hud2">
+   <span class="gz" id="gz" hidden><button id="gzT" type="button" aria-pressed="true">Перемещение</button><button id="gzR" type="button" aria-pressed="false">Поворот</button><button id="gzS" type="button" aria-pressed="false">Масштаб</button></span>
+   <button id="hm" type="button" aria-pressed="false" hidden>Карта влияния</button>
+   <button id="rc" type="button">Сбросить камеру</button>
+  </div>
+  <div class="legend" id="legend" hidden></div>
+  <div class="xr" id="xr" hidden><label for="xrr">Развёртка узла</label><input id="xrr" type="range" min="0" max="1" step="0.01" value="0.7"></div>
+  <div class="eng" id="eng" hidden></div>
+ </section>
+ <section class="charts" aria-label="План и эпюры">
+  <div class="cv"><div class="cap" id="capPlan">План · клик задаёт точку</div><canvas id="plan"></canvas></div>
+  <div class="cv"><div class="cap">Эпюры высоты z(x) и z(y), м</div><canvas id="prof"></canvas></div>
+ </section>
+</main>
+<footer class="tlbar" id="tlBar" aria-label="Таймлайн презентации">
+ <div class="tlhead"><span class="tlnum" id="tlNum">01</span><span class="tltitle" id="tlTitle"></span></div>
+ <div class="tlbtns"><button class="tlxr" id="btnVR" type="button" hidden>VR-шлем</button><button class="tlxr" id="btnAR" type="button" hidden>AR</button><button class="tlplay" id="tlPlay" type="button" aria-pressed="false">▶ Смотреть</button></div>
+ <div class="tltext" id="tlText"></div>
+ <div class="tltrack"><div id="tlTicks"></div><div class="tlrail"><div class="tlfill" id="tlFill"></div></div><div class="knob" id="tlKnob"></div>
+ <input type="range" id="tl" min="0" max="10000" value="0" step="1" aria-label="Положение в презентации"></div>
+</footer>
+<script src="lib/three-r160.js"></script>
+<script>
+{
+const THREE=window.THREE;const {OrbitControls,RoomEnvironment,TransformControls}=window.THREE_ADDONS;
+/* ===== МОДЕЛЬ: параметры, поверхность, паттерны, силовые поля, метрики (без DOM) ===== */
+const KIND={
+ attract:{n:'Притяжение',gm:0.35,go:0,gr:0,gs:0.5,col:'#e0518f'},
+ repel:{n:'Отталкивание',gm:-0.35,go:0,gr:0,gs:-0.35,col:'#3a9cc4'},
+ twist:{n:'Скручивание',gm:0,go:0,gr:60,gs:0.25,col:'#7a5bd6'},
+ vortex:{n:'Вихрь',gm:0,go:40,gr:20,gs:0.2,col:'#e0a030'},
+ scale:{n:'Размер',gm:0,go:0,gr:0,gs:0.6,col:'#2aa87a'}};
+const FTYPE={point:'точка',line:'линия',bezier:'кривая Безье'};
+const PATN={hex:'шестиугольники',square:'квадраты',rhomb:'ромбы',tri:'треугольники',voronoi:'Вороной'};
+let fidc=0;
+function mkField(type,kind,pts,R){const k=KIND[kind];return{id:++fidc,type,kind,pts,R,fall:'smooth',str:1,gm:k.gm,go:k.go,gr:k.gr,gs:k.gs}}
+const DEF={Lx:4,Ly:3,cell:150,amp:0.12,fx:1.2,fy:1.0,ph:0,tw:0.3,envX:'smooth',envY:'smooth',fall:0.3,
+ ext:[{t:'max',x:0.5,y:0.3,h:0.18,r:1.3},{t:'min',x:-0.8,y:-0.3,h:0.22,r:1.2}],
+ useF:false,formula:'base + 0.05*sin(10*r)',
+ hMode:'lows',hDens:0.14,hL:0.55,hD:40,hFormula:'L*(0.35+0.65*depth)',seed:7,
+ rodD:8,nodeD:22,tileT:3,inset:0.92,every:3,drop:0.7,detail:1.6,wll:15,lim:8,
+ panelMode:'flat',colorMode:'iri',ring:1,
+ pattern:'hex',pRot:0,rhAng:65,vSeed:11,vRelax:2,vDens:0.6,vMerge:8,
+ fOn:true,fGain:1,fShift:1.3,kMin:0.25,qStep:0,
+ fields:[mkField('point','attract',[[0.7,0.3,0.12]],1.0),
+         mkField('bezier','twist',[[-1.5,-0.8,0.15],[-0.6,0.7,0.2],[0.3,-0.8,0.2],[1.4,0.7,0.12]],0.6)],
+ show:{panel:true,rod:true,node:true,hang:true,slab:true,crys:true}};
+DEF.fields[1].gr=45;DEF.fields[0].gm=0.25;DEF.fields[0].gs=0.45;
+const P=JSON.parse(JSON.stringify(DEF));
+const F={x:0.2,y:0.1}; // точка фрагмента и сечений
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function rng(seed){let s=(seed>>>0)||1;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
+function prof(kind,n){
+ const d=Math.max(0,1-Math.abs(n)),t=Math.min(1,d/Math.max(0.02,P.fall));
+ switch(kind){case 'flat':return 1;case 'lin':return t;case 'smooth':return t*t*(3-2*t);
+  case 'cos':return 0.5-0.5*Math.cos(Math.PI*t);case 'para':return Math.max(0,1-n*n);
+  case 'ipara':return 0.2+0.8*n*n;default:return 1}
+}
+const MATHVARS='const{sin,cos,tan,abs,sqrt,pow,exp,log,min,max,PI,atan2,floor,round,sign,tanh,hypot}=Math;';
+let custom=null,customErr='',hFn=null,hErr='';
+function compileF(){
+ try{custom=new Function('x','y','xn','yn','r','A','base','env','Lx','Ly',MATHVARS+'return ('+P.formula+');');
+  const t=custom(0.1,0.1,0.1,0.1,0.14,1,0,1,4,3);if(!isFinite(t))throw new Error('результат не число');customErr=''}
+ catch(e){custom=null;customErr=String(e.message||e)}
+}
+function compileH(){
+ try{hFn=new Function('x','y','z','depth','r','rnd','L','zn','fld',MATHVARS+'return ('+P.hFormula+');');
+  const t=hFn(0,0,0,0.5,0,0.5,0.5,0.5,0);if(!isFinite(t))throw new Error('результат не число');hErr=''}
+ catch(e){hFn=null;hErr=String(e.message||e)}
+}
+function envAt(x,y){return prof(P.envX,x/(P.Lx/2))*prof(P.envY,y/(P.Ly/2))}
+function surf(x,y){
+ const xn=x/(P.Lx/2),yn=y/(P.Ly/2);
+ const a=P.tw*(xn*xn+yn*yn)/2,ca=Math.cos(a),sa=Math.sin(a);
+ const xr=x*ca-y*sa,yr=x*sa+y*ca;
+ const kx=P.fx*2*Math.PI/P.Lx,ky=P.fy*2*Math.PI/P.Ly;
+ const w=Math.sin(kx*xr+P.ph)*Math.cos(ky*yr)+0.35*Math.sin(1.7*kx*xr-ky*yr+2*P.ph);
+ const env=envAt(x,y);
+ let z=P.amp*w*env;
+ for(const e of P.ext){const s=Math.max(0.02,e.r/2),d2=(x-e.x)**2+(y-e.y)**2;z+=(e.t==='max'?1:-1)*e.h*Math.exp(-d2/(2*s*s))}
+ if(P.useF&&custom){try{const v=custom(x,y,xn,yn,Math.hypot(x,y),P.amp,z,env,P.Lx,P.Ly);if(isFinite(v))z=v}catch(e){}}
+ return z;
+}
+
+/* ---- силовые поля ---- */
+function geomOf(f){
+ if(f.type==='bezier'&&f.pts.length>=2){
+  const n=f.pts.length,out=[];
+  for(let i=0;i<=40;i++){const t=i/40,q=f.pts.map(p=>p.slice());
+   for(let r=1;r<n;r++)for(let j=0;j<n-r;j++)for(let c=0;c<3;c++)q[j][c]=q[j][c]*(1-t)+q[j+1][c]*t;
+   out.push(q[0])}
+  return out}
+ return f.pts;
+}
+function query(g,x,y,z){
+ if(g.length===1){const p=g[0],dx=x-p[0],dy=y-p[1],dz=z-p[2];return{d:Math.hypot(dx,dy,dz),x:p[0],y:p[1],z:p[2]}}
+ let best=1e18,bx=0,by=0,bz=0;
+ for(let i=0;i<g.length-1;i++){
+  const a=g[i],b=g[i+1],abx=b[0]-a[0],aby=b[1]-a[1],abz=b[2]-a[2],l2=abx*abx+aby*aby+abz*abz||1e-12;
+  const t=clamp(((x-a[0])*abx+(y-a[1])*aby+(z-a[2])*abz)/l2,0,1);
+  const px=a[0]+abx*t,py=a[1]+aby*t,pz=a[2]+abz*t,d2=(x-px)**2+(y-py)**2+(z-pz)**2;
+  if(d2<best){best=d2;bx=px;by=py;bz=pz}}
+ return{d:Math.sqrt(best),x:bx,y:by,z:bz};
+}
+function falloff(kind,d,R){
+ switch(kind){
+  case 'lin':return Math.max(0,1-d/R);
+  case 'gauss':{const s=R/2.5;return Math.exp(-d*d/(2*s*s))}
+  case 'inv':return 1/(1+(d/(0.3*R))**2);
+  default:{const t=Math.max(0,1-d/R);return t*t*(3-2*t)}}
+}
+function fieldCtx(){return P.fOn?P.fields.filter(f=>f.pts.length).map(f=>({f,g:geomOf(f)})):[]}
+function fieldMax(ctx,x,y,z){let m=0;for(const o of ctx){const q=query(o.g,x,y,z);m=Math.max(m,falloff(o.f.fall,q.d,o.f.R)*Math.min(1,o.f.str*P.fGain))}return m}
+
+/* ---- генерация плоских ячеек выбранного паттерна ---- */
+function clipHP(poly,p,q){
+ const nx=q[0]-p[0],ny=q[1]-p[1],c=nx*(p[0]+q[0])/2+ny*(p[1]+q[1])/2,res=[];
+ for(let i=0;i<poly.length;i++){
+  const a=poly[i],b=poly[(i+1)%poly.length],da=nx*a[0]+ny*a[1]-c,db=nx*b[0]+ny*b[1]-c;
+  if(da<=0)res.push(a);
+  if((da<0&&db>0)||(da>0&&db<0)){const t=da/(da-db);res.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}
+ return res;
+}
+function voronoiPolys(seeds,W,H,g){
+ const grid=new Map(),gx=x=>Math.floor((x+W/2)/g),gy=y=>Math.floor((y+H/2)/g);
+ seeds.forEach((p,i)=>{const k=gx(p[0])+','+gy(p[1]);let a=grid.get(k);if(!a){a=[];grid.set(k,a)}a.push(i)});
+ const out=[];
+ seeds.forEach((p,i)=>{
+  let w=2,poly=null;
+  for(;;){
+   poly=[[-W/2,-H/2],[W/2,-H/2],[W/2,H/2],[-W/2,H/2]];
+   const cx=gx(p[0]),cy=gy(p[1]),cand=[];
+   for(let a=-w;a<=w;a++)for(let b=-w;b<=w;b++){const arr=grid.get((cx+a)+','+(cy+b));if(arr)for(const j of arr)if(j!==i)cand.push(j)}
+   const d2=j=>(seeds[j][0]-p[0])**2+(seeds[j][1]-p[1])**2;
+   cand.sort((u,v)=>d2(u)-d2(v));
+   const far=pl=>{let m=0;for(const v of pl)m=Math.max(m,(v[0]-p[0])**2+(v[1]-p[1])**2);return m};
+   let mr=far(poly);
+   for(const j of cand){if(d2(j)>4*mr)break;poly=clipHP(poly,p,seeds[j]);if(poly.length<3)break;mr=far(poly)}
+   if(poly.length<3||2*Math.sqrt(mr)<=w*g||w>=12)break;
+   w++}
+  out.push(poly)});
+ return out;
+}
+function voronoiSeeds(ctx){
+ const W=P.Lx,H=P.Ly,dB=P.cell/1000*1.75,dens=clamp(P.vDens,0,0.9),r=rng(P.vSeed);
+ const Dat=(x,y)=>ctx.length?fieldMax(ctx,x,y,surf(x,y)):0;
+ const rl=(x,y)=>dB*(1-dens*Dat(x,y));
+ const est=W*H/(0.866*dB*dB)*(1+dens*1.5),trials=Math.min(30000,Math.round(est*35)),g=dB*0.35,grid=new Map(),seeds=[],rads=[];
+ const key=(x,y)=>Math.floor(x/g)+','+Math.floor(y/g);
+ for(let t=0;t<trials&&seeds.length<2500;t++){
+  const x=(r()-0.5)*W,y=(r()-0.5)*H,rp=rl(x,y),reach=Math.ceil(dB/g),bx=Math.floor(x/g),by=Math.floor(y/g);
+  let ok=true;
+  for(let a=-reach;a<=reach&&ok;a++)for(let b=-reach;b<=reach&&ok;b++){
+   const arr=grid.get((bx+a)+','+(by+b));
+   if(arr)for(const j of arr){const q=seeds[j],need=0.5*(rp+rads[j])*0.95;if((q[0]-x)**2+(q[1]-y)**2<need*need){ok=false;break}}}
+  if(ok){const id=seeds.length;seeds.push([x,y]);rads.push(rp);const k=key(x,y);let arr=grid.get(k);if(!arr){arr=[];grid.set(k,arr)}arr.push(id)}}
+ for(let it=0;it<P.vRelax;it++){
+  const polys=voronoiPolys(seeds,W,H,dB);
+  polys.forEach((pl,i)=>{
+   if(pl.length<3)return;let cx=0,cy=0;for(const v of pl){cx+=v[0];cy+=v[1]}cx/=pl.length;cy/=pl.length;
+   const k=0.7*(1-Dat(seeds[i][0],seeds[i][1]));
+   seeds[i]=[clamp(seeds[i][0]+(cx-seeds[i][0])*k,-W/2+1e-3,W/2-1e-3),clamp(seeds[i][1]+(cy-seeds[i][1])*k,-H/2+1e-3,H/2-1e-3)]})}
+ return{seeds,dB};
+}
+function genPolys(ctx){
+ const s=P.cell/1000,pat=P.pattern,R=Math.hypot(P.Lx,P.Ly)/2+s*3,rot=P.pRot*Math.PI/180,cr=Math.cos(rot),sr=Math.sin(rot),polys=[];
+ if(pat==='voronoi'){const v=voronoiSeeds(ctx);return voronoiPolys(v.seeds,P.Lx,P.Ly,v.dB)}
+ const push=pts=>{
+  const q=pts.map(p=>[p[0]*cr-p[1]*sr,p[0]*sr+p[1]*cr]);let cx=0,cy=0;for(const p of q){cx+=p[0];cy+=p[1]}cx/=q.length;cy/=q.length;
+  if(Math.abs(cx)<=P.Lx/2&&Math.abs(cy)<=P.Ly/2)polys.push(q)};
+ if(pat==='hex'){
+  const dx=Math.sqrt(3)*s,dy=1.5*s,Im=Math.ceil(R/dx)+1,Jm=Math.ceil(R/dy)+1;
+  for(let j=-Jm;j<=Jm;j++)for(let i=-Im;i<=Im;i++){const cx=(i+((j&1)?0.5:0))*dx,cy=j*dy,p=[];
+   for(let k=0;k<6;k++){const th=Math.PI/6+k*Math.PI/3;p.push([cx+s*Math.cos(th),cy+s*Math.sin(th)])}push(p)}}
+ else if(pat==='square'||pat==='rhomb'){
+  const a=s*1.6,th=pat==='square'?Math.PI/2:clamp(P.rhAng,30,89)*Math.PI/180,ux=a,uy=0,vx=a*Math.cos(th),vy=a*Math.sin(th);
+  const m=Math.ceil(R/(a*Math.max(0.3,Math.sin(th))))+3;
+  for(let j=-m;j<=m;j++)for(let i=-m;i<=m;i++){const cx=i*ux+j*vx,cy=i*uy+j*vy;
+   push([[cx-(ux+vx)/2,cy-(uy+vy)/2],[cx+(ux-vx)/2,cy+(uy-vy)/2],[cx+(ux+vx)/2,cy+(uy+vy)/2],[cx-(ux-vx)/2,cy-(uy-vy)/2]])}}
+ else{
+  const a=s*1.9,h=a*Math.sqrt(3)/2,m=Math.ceil(2*R/a)+3,p=(i,j)=>[i*a+j*a/2,j*h];
+  for(let j=-m;j<=m;j++)for(let i=-m;i<=m;i++){push([p(i,j),p(i+1,j),p(i,j+1)]);push([p(i+1,j),p(i+1,j+1),p(i,j+1)])}}
+ return polys;
+}
+
+/* ---- плоскость ячейки, площадь, радиусы ---- */
+function cellPlane(c,nodes){
+ const p=c.v.map(i=>nodes[i]),n=p.length;let nx=0,ny=0,nz=0,mx=0,my=0,mz=0;
+ for(let k=0;k<n;k++){const a=p[k],b=p[(k+1)%n];
+  nx+=(a.y-b.y)*(a.z+b.z);ny+=(a.z-b.z)*(a.x+b.x);nz+=(a.x-b.x)*(a.y+b.y);mx+=a.x;my+=a.y;mz+=a.z}
+ const l=Math.hypot(nx,ny,nz)||1;c.area=l/2;nx/=l;ny/=l;nz/=l;if(nz<0){nx=-nx;ny=-ny;nz=-nz}
+ mx/=n;my/=n;mz/=n;let dev=0,rOut=0,rIn=1e9;
+ for(const a of p){dev=Math.max(dev,Math.abs((a.x-mx)*nx+(a.y-my)*ny+(a.z-mz)*nz));rOut=Math.max(rOut,Math.hypot(a.x-mx,a.y-my,a.z-mz))}
+ for(let k=0;k<n;k++){const a=p[k],b=p[(k+1)%n],ex=b.x-a.x,ey=b.y-a.y,ez=b.z-a.z,wx=mx-a.x,wy=my-a.y,wz=mz-a.z;
+  const cx=ey*wz-ez*wy,cy=ez*wx-ex*wz,cz=ex*wy-ey*wx;rIn=Math.min(rIn,Math.hypot(cx,cy,cz)/(Math.hypot(ex,ey,ez)||1e-9))}
+ c.n=[nx,ny,nz];c.c=[mx,my,mz];c.dev=dev*1000;c.tilt=Math.acos(clamp(nz,-1,1));c.rOut=rOut;c.rIn=rIn;
+ c.k=1;c.th=0;c.sh=[0,0,0];c.fld=0;c.hit=false;c.cx=mx;c.cy=my;
+}
+/* вершины панели с учётом сжатия, поворота и сдвига от полей */
+function tileVerts(c){
+ const N=M.nodes,cen=c.c,n=c.n,k=c.k*P.inset,th=c.th,cs=Math.cos(th),sn=Math.sin(th),sh=c.sh,out=[];
+ for(const i of c.v){
+  const p=N[i];let ox=p.x-cen[0],oy=p.y-cen[1],oz=p.z-cen[2];
+  if(P.panelMode==='flat'){const d=ox*n[0]+oy*n[1]+oz*n[2];ox-=n[0]*d;oy-=n[1]*d;oz-=n[2]*d}
+  if(th){const dt=n[0]*ox+n[1]*oy+n[2]*oz,cx=n[1]*oz-n[2]*oy,cy=n[2]*ox-n[0]*oz,cz=n[0]*oy-n[1]*ox;
+   const rx=ox*cs+cx*sn+n[0]*dt*(1-cs),ry=oy*cs+cy*sn+n[1]*dt*(1-cs),rz=oz*cs+cz*sn+n[2]*dt*(1-cs);ox=rx;oy=ry;oz=rz}
+  out.push([cen[0]+sh[0]+ox*k,cen[1]+sh[1]+oy*k,cen[2]+sh[2]+oz*k])}
+ return{cen:[cen[0]+sh[0],cen[1]+sh[1],cen[2]+sh[2]],pts:out};
+}
+function applyFields(cells,ctx,dm,ecells){
+ let kmin=1,kmax=1,thmax=0,shmax=0,moved=0;
+ const shCap=P.fShift*dm;
+ if(ctx.length)for(const c of cells){
+  let k=1,th=0,sx=0,sy=0,sz=0,fl=0;const px=c.c[0],py=c.c[1],pz=c.c[2];
+  for(const o of ctx){
+   const f=o.f,q=query(o.g,px,py,pz),w=falloff(f.fall,q.d,f.R);if(w<1e-4)continue;
+   const m=f.str*P.fGain*w;fl=Math.max(fl,Math.min(1,w*Math.min(1,f.str*P.fGain)));
+   const rx=px-q.x,ry=py-q.y,rz=pz-q.z;
+   if(f.gm){const g=clamp(f.gm*m,-3,0.9);sx-=rx*g;sy-=ry*g;sz-=rz*g}
+   if(f.go){const ph=f.go*Math.PI/180*m,cs=Math.cos(ph),sn=Math.sin(ph);sx+=rx*(cs-1)-ry*sn;sy+=rx*sn+ry*(cs-1)}
+   th+=f.gr*Math.PI/180*m;k*=clamp(1-f.gs*m,0.05,3)}
+  const n=c.n,dot=sx*n[0]+sy*n[1]+sz*n[2];sx-=dot*n[0];sy-=dot*n[1];sz-=dot*n[2];
+  const L=Math.hypot(sx,sy,sz);if(L>shCap&&L>0){const r=shCap/L;sx*=r;sy*=r;sz*=r}
+  k=clamp(k,P.kMin,3);if(P.qStep>0){const q=P.qStep/100;k=Math.max(P.kMin,Math.round(k/q)*q)}
+  c.k=k;c.th=th;c.sh=[sx,sy,sz];c.fld=fl}
+ const sizes=new Set(),step=P.qStep>0?P.qStep/100:0.01;
+ for(const c of cells){
+  kmin=Math.min(kmin,c.k);kmax=Math.max(kmax,c.k);thmax=Math.max(thmax,Math.abs(c.th)*180/Math.PI);
+  const sl=Math.hypot(c.sh[0],c.sh[1],c.sh[2]);shmax=Math.max(shmax,sl*1000);
+  if(Math.abs(c.k-1)>0.01||Math.abs(c.th)>0.09||sl>0.002)moved++;
+  sizes.add(Math.round(c.k/step))}
+ let hit=0;
+ for(const pr of ecells){
+  if(pr.length<2)continue;const a=pr[0],b=pr[1];
+  const ax=a.c[0]+a.sh[0],ay=a.c[1]+a.sh[1],az=a.c[2]+a.sh[2],bx=b.c[0]+b.sh[0],by=b.c[1]+b.sh[1],bz=b.c[2]+b.sh[2];
+  const d=Math.hypot(ax-bx,ay-by,az-bz);
+  const re=c=>c.k*P.inset*(c.rIn+(c.rOut-c.rIn)*Math.pow(Math.sin(c.v.length*c.th/2),2));
+  if(d<re(a)+re(b)){a.hit=true;b.hit=true}}
+ for(const c of cells)if(c.hit)hit++;
+ return{kmin,kmax,thmax,shmax,moved,hit,sizes:sizes.size};
+}
+
+let M=null;
+function buildModel(){
+ const ctx=fieldCtx(),polys=genPolys(ctx),vor=P.pattern==='voronoi',tol=vor?Math.max(0.5,P.vMerge)/1000:0.0005;
+ const nodes=[],buckets=new Map(),cells=[],emap=new Map(),edges=[],ecl=[];
+ const addNode=(x,y)=>{
+  const g=tol*2,bx=Math.floor(x/g),by=Math.floor(y/g);
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const arr=buckets.get((bx+a)+','+(by+b));
+   if(arr)for(const id of arr){const n=nodes[id];if((n.x-x)**2+(n.y-y)**2<tol*tol)return id}}
+  const id=nodes.length;nodes.push({x,y,z:surf(x,y),nb:[],bd:false});
+  const k=bx+','+by;let arr=buckets.get(k);if(!arr){arr=[];buckets.set(k,arr)}arr.push(id);return id};
+ for(const pl of polys){
+  const ids=[];for(const p of pl){const id=addNode(p[0],p[1]);if(!ids.length||ids[ids.length-1]!==id)ids.push(id)}
+  if(ids.length>1&&ids[0]===ids[ids.length-1])ids.pop();
+  if(ids.length<3)continue;
+  const c={v:ids,id:cells.length};cells.push(c);
+  for(let k=0;k<ids.length;k++){
+   const a=ids[k],b=ids[(k+1)%ids.length];if(a===b)continue;
+   const ek=a<b?a+'_'+b:b+'_'+a;let ei=emap.get(ek);
+   if(ei===undefined){ei=edges.length;emap.set(ek,ei);edges.push([a,b]);ecl.push([]);nodes[a].nb.push(b);nodes[b].nb.push(a)}
+   ecl[ei].push(c)}}
+ for(let ei=0;ei<edges.length;ei++)if(ecl[ei].length===1){nodes[edges[ei][0]].bd=true;nodes[edges[ei][1]].bd=true}
+ let zmin=1e9,zmax=-1e9;
+ for(const n of nodes){zmin=Math.min(zmin,n.z);zmax=Math.max(zmax,n.z)}
+ if(!nodes.length){zmin=0;zmax=0}
+ for(const c of cells)cellPlane(c,nodes);
+ const zr=(zmax-zmin)||1;
+ // типовой шаг между центрами соседних ячеек
+ let dsum=0,dn=0;
+ for(const pr of ecl)if(pr.length===2){dsum+=Math.hypot(pr[0].cx-pr[1].cx,pr[0].cy-pr[1].cy);dn++}
+ const dm=dn?dsum/dn:P.cell/1000*1.7;
+ // стержни
+ const cls=new Map();let lmin=1e9,lmax=0,slope=0,lsum=0,valMax=0;
+ for(const e of edges){
+  const a=nodes[e[0]],b=nodes[e[1]],h=Math.hypot(a.x-b.x,a.y-b.y),dz=Math.abs(a.z-b.z),L=Math.hypot(h,dz);
+  e.push(L);lmin=Math.min(lmin,L);lmax=Math.max(lmax,L);lsum+=L;slope=Math.max(slope,Math.atan2(dz,h));
+  const k=Math.round(L*1000/2);cls.set(k,(cls.get(k)||0)+1)}
+ for(const n of nodes)valMax=Math.max(valMax,n.nb.length);
+ // поля -> панели
+ const fs=applyFields(cells,ctx,dm,ecl.map(a=>a.slice()));
+ // подвесные элементы
+ const rnd=rng(P.seed),cand=[];
+ if(P.hMode==='lows'){
+  const idx=nodes.map((_,i)=>i).sort((a,b)=>nodes[a].z-nodes[b].z),want=Math.round(P.hDens*nodes.length),minD=dm*1.1;
+  for(const i of idx){if(cand.length>=want)break;const n=nodes[i];
+   if(cand.every(j=>Math.hypot(nodes[j].x-n.x,nodes[j].y-n.y)>minD))cand.push(i)}}
+ else if(P.hMode==='edge'){nodes.forEach((n,i)=>{if(n.bd&&rnd()<P.hDens*2.5)cand.push(i)})}
+ else{nodes.forEach((n,i)=>{if(rnd()<P.hDens*0.5)cand.push(i)})}
+ const hang=cand.map(i=>{
+  const n=nodes[i],depth=(zmax-n.z)/zr,rr=rnd(),fl=ctx.length?fieldMax(ctx,n.x,n.y,n.z):0;let L=P.hL;
+  if(hFn){try{const v=hFn(n.x,n.y,n.z,depth,Math.hypot(n.x,n.y),rr,P.hL,(n.z-zmin)/zr,fl);if(isFinite(v))L=v}catch(e){}}
+  return{i,len:clamp(L,0.05,2.5),rot:rnd()*Math.PI,col:rnd()}});
+ // первичные подвесы
+ const S=P.every*dm,prim=new Set();
+ for(let gx=-P.Lx/2+S/2;gx<P.Lx/2;gx+=S)for(let gy=-P.Ly/2+S/2;gy<P.Ly/2;gy+=S){
+  let b=-1,bd=1e9;nodes.forEach((n,i)=>{const d=(n.x-gx)**2+(n.y-gy)**2;if(d<bd){bd=d;b=i}});
+  if(b>=0)prim.add(b)}
+ // метрики
+ let devMax=0,devSum=0,over=0,rOutSum=0,tileA=0;
+ for(const c of cells){devMax=Math.max(devMax,c.dev);devSum+=c.dev;if(c.dev>P.lim)over++;rOutSum+=c.rOut;tileA+=c.area*c.k*c.k*P.inset*P.inset}
+ const rodA=Math.PI*((P.rodD/2000)**2-((P.rodD-2)/2000)**2),mRod=edges.reduce((a,e)=>a+e[2]*rodA*2700,0);
+ const mNode=nodes.length*(4/3)*Math.PI*((P.nodeD/2000)**3)*2700;
+ const mTile=tileA*(P.tileT/1000)*1190;
+ const rc=P.hD/2000,crA=2.598*rc*rc,mCry=hang.reduce((a,h)=>a+crA*h.len*0.88*1190,0);
+ const mSub=mRod+mNode+mTile+mCry,mTot=mSub*1.15;
+ const area=P.Lx*P.Ly,nPrim=prim.size,load=nPrim?mTot*1.5/nPrim:0,wll=P.wll,rAvg=cells.length?rOutSum/cells.length:P.cell/1000;
+ const st={cells:cells.length,nodes:nodes.length,rods:edges.length,classes:cls.size,lmin:lmin*1000,lmax:lmax*1000,lavg:edges.length?lsum/edges.length*1000:0,
+  slope:slope*180/Math.PI,devMax,devMean:cells.length?devSum/cells.length:0,over,cry:hang.length,prim:nPrim,
+  mRod,mNode,mTile,mCry,mTot,perM2:mTot/area,load,wll,util:wll?load/wll:0,need:Math.ceil(mTot*1.5/Math.max(1,wll)),
+  cold:rAvg*rAvg/(2*330*(P.tileT/1000))*1000,rAvg,zmin,zmax,slabY:zmax+P.drop,area,cableMax:(zmax+P.drop)-zmin,
+  valMax,valAvg:nodes.length?2*edges.length/nodes.length:0,...fs};
+ M={nodes,cells,edges,hang,prim,zmin,zmax,s:P.cell/1000,dx:dm,dy:dm,dm,st,cls,ctx};
+ return M;
+}
+/* ===== 3D: сцена, потолок, поля с гизмо, узел крепления ===== */
+const glEl=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.xr.enabled=true;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+glEl.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+try{const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture}catch(e){}
+const cam=new THREE.PerspectiveCamera(40,1,0.02,600);
+const orbit=new OrbitControls(cam,renderer.domElement);orbit.enableDamping=true;orbit.minDistance=0.08;orbit.maxDistance=120;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a82a6,0.7));
+const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(3,5,2);scene.add(dl);
+const gC=new THREE.Group(),gN=new THREE.Group(),gF=new THREE.Group();scene.add(gC,gN,gF);gN.visible=false;gF.visible=false;
+let view='overview';
+
+const gCyl=new THREE.CylinderGeometry(1,1,1,10),gSph=new THREE.SphereGeometry(1,18,12);
+const gCry=new THREE.LatheGeometry([[0,-.5],[1,-.36],[1,.40],[.4,.5],[0,.5]].map(p=>new THREE.Vector2(p[0],p[1])),6);
+const mMetal=new THREE.MeshStandardMaterial({color:0xb7bac6,metalness:0.9,roughness:0.3});
+const mNode=new THREE.MeshStandardMaterial({color:0xe3e4ec,metalness:1,roughness:0.18});
+const mClip=new THREE.MeshStandardMaterial({color:0x7a5bd6,metalness:0.4,roughness:0.4});
+const mWire=new THREE.MeshStandardMaterial({color:0x8d8fa0,metalness:0.8,roughness:0.4});
+const mBlack=new THREE.MeshStandardMaterial({color:0x222028,roughness:0.8});
+const mConc=new THREE.MeshStandardMaterial({color:0x9c98ab,roughness:0.95});
+const mPanel=new THREE.MeshPhysicalMaterial({vertexColors:true,transparent:true,opacity:0.8,roughness:0.12,metalness:0,side:THREE.DoubleSide,clearcoat:1,iridescence:1,iridescenceIOR:1.3,envMapIntensity:1.3});
+const mCry=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:0.72,roughness:0.05,metalness:0,clearcoat:1,iridescence:1,flatShading:true,envMapIntensity:1.4});
+const mTileDemo=new THREE.MeshPhysicalMaterial({color:0xe6b8ee,transparent:true,opacity:0.65,roughness:0.1,clearcoat:1,iridescence:1,side:THREE.DoubleSide});
+const tmp=new THREE.Object3D(),UP=new THREE.Vector3(0,1,0),qq=new THREE.Quaternion();
+const W=(x,y,z)=>new THREE.Vector3(x,z,y);
+function inst(geo,mat,n){const m=new THREE.InstancedMesh(geo,mat,Math.max(1,n));m.count=n;m.frustumCulled=false;return m}
+function seg(m,k,a,b,rad){const d=b.clone().sub(a),l=d.length()||1e-6;
+ tmp.position.copy(a).addScaledVector(d,0.5);qq.setFromUnitVectors(UP,d.clone().divideScalar(l));tmp.quaternion.copy(qq);tmp.scale.set(rad,l,rad);tmp.updateMatrix();m.setMatrixAt(k,tmp.matrix)}
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+
+let panelGeo=null;
+function selection(){
+ const all=view!=='fragment';
+ const cells=all?M.cells:M.cells.filter(c=>Math.hypot(c.cx-F.x,c.cy-F.y)<=P.ring*M.dm*1.01);
+ const nset=new Set(),eset=new Map();
+ for(const c of cells){const n=c.v.length;for(let k=0;k<n;k++){const a=c.v[k],b=c.v[(k+1)%n];nset.add(a);const ek=a<b?a+'_'+b:b+'_'+a;if(!eset.has(ek))eset.set(ek,[a,b])}}
+ return {cells,nset,edges:[...eset.values()]};
+}
+function cellColor(c,k,col){
+ const m=P.colorMode,zr=(M.zmax-M.zmin)||1;
+ if(m==='plan'){const r=clamp(c.dev/(P.lim*1.6),0,1);col.set(0x35c28a).lerp(new THREE.Color(0xe5483d),r);col.offsetHSL(0,0,(k%2?0.02:-0.02))}
+ else if(m==='z'){col.setHSL(0.6+0.38*clamp((c.c[2]-M.zmin)/zr,0,1),0.55,0.6+(k%2?0.03:-0.03))}
+ else if(m==='field'){
+  if(c.hit)col.set(0xe5483d).offsetHSL(0,0,(k%2?0.03:-0.03));
+  else{const f=clamp(c.fld,0,1);col.setHSL(0.74-0.7*f,0.45+0.4*f,0.86-0.26*f+(k%2?0.02:-0.02))}}
+ else{const fr=((c.c[2]-M.zmin)/zr*0.45+c.tilt*0.9+0.11*Math.sin(c.id*1.7))%1;
+  col.setHSL(0.55+0.43*(fr<0?fr+1:fr),0.55,0.8+(k%2?0.035:-0.035))}
+}
+function moved(c){return Math.abs(c.k-1)>0.01||Math.abs(c.th)>0.09||Math.hypot(c.sh[0],c.sh[1],c.sh[2])>0.002}
+function rebuildCeiling(){
+ while(gC.children.length)gC.remove(gC.children[0]);
+ if(panelGeo){panelGeo.dispose();panelGeo=null}
+ const S=selection(),N=M.nodes,det=P.detail,col=new THREE.Color();
+ const rr=P.rodD/2000*det,nr=P.nodeD/2000*det;
+ // панели
+ if(P.show.panel&&S.cells.length){
+  let tri=0;for(const c of S.cells)tri+=c.v.length;
+  const pos=new Float32Array(tri*9),cl=new Float32Array(tri*9);let o=0;
+  for(const c of S.cells){
+   const tv=tileVerts(c),cen=tv.cen,pts=tv.pts,n=pts.length;
+   for(let k=0;k<n;k++){
+    const a=pts[k],b=pts[(k+1)%n];cellColor(c,k,col);
+    for(const p of [cen,a,b]){pos[o]=p[0];pos[o+1]=p[2];pos[o+2]=p[1];cl[o]=col.r;cl[o+1]=col.g;cl[o+2]=col.b;o+=3}}}
+  panelGeo=new THREE.BufferGeometry();
+  panelGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));panelGeo.setAttribute('color',new THREE.BufferAttribute(cl,3));
+  panelGeo.computeVertexNormals();
+  const pm=new THREE.Mesh(panelGeo,mPanel);pm.frustumCulled=false;gC.add(pm)}
+ // стержни и муфты
+ if(P.show.rod&&S.edges.length){
+  const rods=inst(gCyl,mMetal,S.edges.length),cols=inst(gCyl,mNode,S.edges.length*2);let ci=0;
+  S.edges.forEach((e,k)=>{const a=W(N[e[0]].x,N[e[0]].y,N[e[0]].z),b=W(N[e[1]].x,N[e[1]].y,N[e[1]].z);
+   seg(rods,k,a,b,rr);const d=b.clone().sub(a).normalize(),cl2=Math.min(0.03*Math.sqrt(det),a.distanceTo(b)*0.3);
+   seg(cols,ci++,a,a.clone().addScaledVector(d,cl2),rr*1.45);seg(cols,ci++,b,b.clone().addScaledVector(d,-cl2),rr*1.45)});
+  gC.add(rods,cols)}
+ // узлы
+ if(P.show.node&&S.nset.size){
+  const nodes=inst(gSph,mNode,S.nset.size);let k=0;
+  for(const i of S.nset){tmp.position.copy(W(N[i].x,N[i].y,N[i].z));tmp.quaternion.identity();tmp.scale.setScalar(nr);tmp.updateMatrix();nodes.setMatrixAt(k++,tmp.matrix)}
+  gC.add(nodes)}
+ // клипсы плиток (на фрагменте, только у недеформированных панелей)
+ if(P.show.panel&&view==='fragment'){
+  const cc=S.cells.filter(c=>!moved(c));let tot=0;for(const c of cc)tot+=c.v.length;
+  if(tot){const clips=inst(gCyl,mClip,tot);let k=0;
+   for(const c of cc)for(const vi of c.v){const p=N[vi];tmp.position.copy(W(p.x,p.y,p.z)).add(new THREE.Vector3(0,nr*0.9,0));
+    tmp.quaternion.identity();tmp.scale.set(0.011,0.004,0.011);tmp.updateMatrix();clips.setMatrixAt(k++,tmp.matrix)}
+   gC.add(clips)}}
+ // подвесные элементы
+ const hs=M.hang.filter(h=>S.nset.has(h.i));
+ if(P.show.crys&&hs.length){
+  const cr=inst(gCry,mCry,hs.length),wr=inst(gCyl,mWire,hs.length),rc=P.hD/2000;
+  hs.forEach((h,k)=>{const n=N[h.i],top=n.z-nr-0.03;
+   tmp.position.set(n.x,top-h.len/2,n.y);tmp.rotation.set(0,h.rot,0);tmp.scale.set(rc,h.len,rc);tmp.updateMatrix();cr.setMatrixAt(k,tmp.matrix);
+   cr.setColorAt(k,col.setHSL(0.56+0.42*h.col,0.6,0.82));
+   tmp.rotation.set(0,0,0);tmp.position.set(n.x,n.z-nr-0.015,n.y);tmp.scale.set(0.0012*det,0.03,0.0012*det);tmp.updateMatrix();wr.setMatrixAt(k,tmp.matrix)});
+  cr.instanceColor&&(cr.instanceColor.needsUpdate=true);gC.add(cr,wr)}
+ // первичные подвесы и плита
+ const slabY=M.st.slabY,ps=[...M.prim].filter(i=>S.nset.has(i));
+ if(P.show.hang&&ps.length){
+  const hg=inst(gCyl,mWire,ps.length),an=inst(gCyl,mConc,ps.length);
+  ps.forEach((i,k)=>{const n=N[i];seg(hg,k,W(n.x,n.y,n.z+nr),W(n.x,n.y,slabY),0.0014*det);
+   tmp.position.set(n.x,slabY,n.y);tmp.quaternion.identity();tmp.scale.set(0.02,0.012,0.02);tmp.updateMatrix();an.setMatrixAt(k,tmp.matrix)});
+  gC.add(hg,an)}
+ if(P.show.slab&&(view==='overview'||view==='fields')){
+  const g=new THREE.PlaneGeometry(P.Lx+0.5,P.Ly+0.5);g.rotateX(-Math.PI/2);
+  const sl=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x8e8aa6,transparent:true,opacity:0.1,side:THREE.DoubleSide,depthWrite:false}));sl.position.y=slabY;
+  const ed=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0x8e8aa6}));ed.position.y=slabY;gC.add(sl,ed)}
+}
+function frame(v){
+ const zc=(M.zmin+M.zmax)/2;
+ if(v==='node'){orbit.target.set(0,-1,0);cam.position.set(26,-7,40)}
+ else if(v==='fragment'){const f=W(F.x,F.y,surf(F.x,F.y)),d=0.35+0.3*P.ring;orbit.target.copy(f);cam.position.set(f.x+d*0.5,f.y-d*0.75,f.z+d*0.9)}
+ else{orbit.target.set(0,zc+0.05,0);cam.position.set(P.Lx*0.6,M.zmin-1.1-P.Lx*0.12,P.Ly*0.95+0.5)}
+ orbit.update();
+}
+
+/* ---- поля: аттракторы с гизмо ---- */
+const tc=new TransformControls(cam,renderer.domElement);tc.setSize(0.75);scene.add(tc);
+const pivot=new THREE.Object3D();scene.add(pivot);
+const sphF=new THREE.SphereGeometry(1,16,12),ray=new THREE.Raycaster();
+let sel={fi:0,pi:0},hmesh=[],hline=[],pivotSnap=null,gizmoMode='translate';
+tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value&&sel.pi<0)resetPivot()});
+tc.addEventListener('objectChange',onGizmo);
+function resetPivot(){
+ const f=P.fields[sel.fi];if(!f||!f.pts.length)return;
+ const pts=f.pts.map(p=>new THREE.Vector3(p[0],p[2],p[1])),c=new THREE.Vector3();pts.forEach(p=>c.add(p));c.divideScalar(pts.length);
+ pivot.position.copy(c);pivot.quaternion.identity();pivot.scale.set(1,1,1);pivotSnap={c,pts};
+}
+function buildHelpers(){
+ while(gF.children.length)gF.remove(gF.children[0]);
+ hmesh=[];hline=[];
+ if(sel.fi>=P.fields.length)sel.fi=Math.max(0,P.fields.length-1);
+ P.fields.forEach((f,fi)=>{
+  const col=new THREE.Color(KIND[f.kind].col),isSel=fi===sel.fi,grp=new THREE.Group();gF.add(grp);
+  const pm=f.pts.map((p,pi)=>{
+   const m=new THREE.Mesh(sphF,new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true,opacity:isSel?1:0.7}));
+   m.renderOrder=20;m.userData={fi,pi};grp.add(m);return m});
+  hmesh.push(pm);
+  const mkLine=(n,dashed,opac)=>{
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(Math.max(2,n)*3),3));
+   const l=new THREE.Line(g,dashed?new THREE.LineDashedMaterial({color:col,dashSize:0.04,gapSize:0.03,depthTest:false,transparent:true,opacity:opac}):new THREE.LineBasicMaterial({color:col,depthTest:false,transparent:true,opacity:opac}));
+   l.renderOrder=19;l.frustumCulled=false;grp.add(l);return{l,g}};
+  const ln=mkLine(geomOf(f).length,false,isSel?1:0.7),cp=mkLine(f.pts.length,true,0.55);
+  ln.l.userData={fi,pi:-1};ln.l.visible=f.type!=='point';cp.l.visible=f.type==='bezier';
+  const inf=new THREE.Mesh(new THREE.SphereGeometry(1,22,14),new THREE.MeshBasicMaterial({color:col,wireframe:true,transparent:true,opacity:isSel?0.22:0.09,depthTest:false,depthWrite:false}));
+  inf.renderOrder=18;inf.visible=f.type==='point';grp.add(inf);
+  hline.push({ln,cp,inf,n:f.pts.length})});
+ syncHelpers();applySel();
+}
+function fillLine(o,arr){
+ const a=o.g.attributes.position.array,n=arr.length;
+ for(let i=0;i<n;i++){a[i*3]=arr[i][0];a[i*3+1]=arr[i][2];a[i*3+2]=arr[i][1]}
+ o.g.setDrawRange(0,n);o.g.attributes.position.needsUpdate=true;o.g.computeBoundingSphere();
+ if(o.l.material.isLineDashedMaterial)o.l.computeLineDistances();
+}
+function syncHelpers(){
+ if(hline.length!==P.fields.length||P.fields.some((f,i)=>!hmesh[i]||hmesh[i].length!==f.pts.length||hmesh[i].length!==hline[i].n)){buildHelpers();return}
+ P.fields.forEach((f,fi)=>{
+  const isSel=fi===sel.fi,h=hline[fi];
+  f.pts.forEach((p,pi)=>{const m=hmesh[fi][pi],sz=(f.type==='point'?0.05:0.035)*(isSel&&pi===sel.pi?1.55:1);
+   m.position.set(p[0],p[2],p[1]);m.scale.setScalar(sz)});
+  if(f.type!=='point')fillLine(h.ln,geomOf(f));
+  if(f.type==='bezier')fillLine(h.cp,f.pts);
+  if(f.type==='point'&&f.pts[0]){h.inf.position.set(f.pts[0][0],f.pts[0][2],f.pts[0][1]);h.inf.scale.setScalar(Math.max(0.02,f.R))}});
+}
+function applySel(){
+ gF.visible=view==='fields';
+ const f=P.fields[sel.fi];
+ if(view!=='fields'||!f||!hmesh[sel.fi]){tc.detach();return}
+ if(sel.pi>=0&&hmesh[sel.fi][sel.pi]){tc.setMode('translate');tc.attach(hmesh[sel.fi][sel.pi])}
+ else{sel.pi=-1;resetPivot();tc.setMode(gizmoMode);tc.attach(pivot)}
+}
+function onGizmo(){
+ const f=P.fields[sel.fi];if(!f)return;
+ if(sel.pi>=0){const p=hmesh[sel.fi][sel.pi].position;f.pts[sel.pi]=[p.x,p.z,p.y]}
+ else if(pivotSnap){const v=new THREE.Vector3();
+  f.pts=pivotSnap.pts.map(p=>{v.copy(p).sub(pivotSnap.c).multiply(pivot.scale).applyQuaternion(pivot.quaternion).add(pivot.position);return[v.x,v.z,v.y]})}
+ syncHelpers();syncCoordInputs();schedule();
+}
+function selectField(fi,pi){
+ sel={fi,pi};buildHelpers();renderFields();
+}
+function setGizmoMode(m){
+ gizmoMode=m;if(m!=='translate'&&sel.pi>=0)sel.pi=-1;
+ applySel();syncHelpers();renderFields();
+ for(const [id,mm] of [['gzT','translate'],['gzR','rotate'],['gzS','scale']])document.getElementById(id).setAttribute('aria-pressed',String(mm===gizmoMode));
+}
+renderer.domElement.addEventListener('pointerdown',ev=>{
+ if(view!=='fields'||tc.axis||ev.button!==0)return;
+ const r=glEl.getBoundingClientRect();
+ ray.setFromCamera(new THREE.Vector2((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1),cam);
+ ray.params.Line.threshold=0.04;
+ const sp=[];hmesh.forEach(a=>sp.push(...a));
+ let hit=ray.intersectObjects(sp,false)[0];
+ if(!hit){const ls=hline.filter(h=>h.ln.l.visible).map(h=>h.ln.l);hit=ray.intersectObjects(ls,false)[0]}
+ if(hit){const u=hit.object.userData;if(u.fi!==sel.fi||u.pi!==sel.pi)selectField(u.fi,u.pi)}
+});
+
+/* ---- узел крепления (1 ед. = 1 см) ---- */
+const parts=[];let xr=0.7,pinEls=[];
+const pinsEl=document.getElementById('pins');
+function cylAB(g,a,b,r,mat){const m=new THREE.Mesh(gCyl,mat);const d=b.clone().sub(a),l=d.length();m.position.copy(a).addScaledVector(d,0.5);m.quaternion.setFromUnitVectors(UP,d.clone().normalize());m.scale.set(r,l,r);g.add(m);return m}
+function mesh(g,geo,mat,x,y,z){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m}
+function buildNode(){
+ while(gN.children.length)gN.remove(gN.children[0]);parts.length=0;
+ const nr=P.nodeD/20,rr=P.rodD/20,tt=P.tileT/10;
+ const add=(name,anchor,ex,fn,radial)=>{const g=new THREE.Group();fn(g);gN.add(g);parts.push({name,g,anchor:new THREE.Vector3(...anchor),ex:new THREE.Vector3(...ex),radial})};
+ const incl=8*Math.PI/180,dirs=[0,1,2].map(i=>{const a=i*2*Math.PI/3;return new THREE.Vector3(Math.cos(a)*Math.cos(incl),-Math.sin(incl),Math.sin(a)*Math.cos(incl))});
+ const P0=dirs[0].clone().multiplyScalar(4.2),perp=new THREE.Vector3(0,0,-1);
+ add('Плита и анкер',[1,16.6,0],[0,14,0],g=>{mesh(g,new THREE.BoxGeometry(14,2,14),mConc,0,17,0);const a=mesh(g,gCyl,mMetal,0,16.6,0);a.scale.set(0.5,2.6,0.5);const n=mesh(g,new THREE.CylinderGeometry(0.9,0.9,0.5,6),mMetal,0,15.8,0)});
+ add('Тросовый подвес',[0.9,13.3,0],[0,9,0],g=>{cylAB(g,new THREE.Vector3(0,4.6,0),new THREE.Vector3(0,15.6,0),0.12,mWire);mesh(g,new THREE.BoxGeometry(1.4,2.6,1),mClip,0,13.3,0)});
+ add('Проушина и обжим',[0.7,4.6,0],[0,4.8,0],g=>{const t=mesh(g,new THREE.TorusGeometry(0.62,0.15,8,20),mMetal,0,4.0,0);t.rotation.y=Math.PI/2;cylAB(g,new THREE.Vector3(0,4.55,0),new THREE.Vector3(0,5.5,0),0.3,mMetal)});
+ add('Мастер-узел',[nr+0.2,0.6,0],[0,0,0],g=>{mesh(g,gSph,mNode,0,0,0).scale.setScalar(nr);cylAB(g,new THREE.Vector3(0,nr*0.8,0),new THREE.Vector3(0,3.1,0),0.25,mMetal);mesh(g,new THREE.TorusGeometry(0.5,0.13,8,18),mMetal,0,3.2,0);mesh(g,gCyl,mMetal,0,-nr-0.1,0).scale.set(0.45,0.3,0.45)});
+ add('Стержни с муфтами',dirs[0].clone().multiplyScalar(7).toArray(),[0,0,0],g=>{dirs.forEach(d=>{const gg=new THREE.Group();g.add(gg);cylAB(gg,d.clone().multiplyScalar(nr*0.7),d.clone().multiplyScalar(8),rr,mMetal);cylAB(gg,d.clone().multiplyScalar(nr*0.8),d.clone().multiplyScalar(nr+1.5),rr*1.6,mNode)})},true);
+ add('Седло-клипса',P0.clone().add(new THREE.Vector3(0,0.9,0)).toArray(),[0,2.5,0],g=>{g.position.copy(P0);const s=new THREE.Group();s.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),dirs[0]);const t=mesh(s,new THREE.TorusGeometry(rr+0.2,0.12,8,16,Math.PI),mClip,0,0,0);mesh(s,new THREE.BoxGeometry(1.8,0.1,1.5),mClip,0,rr+0.3,0);g.add(s)});
+ add('Винт M3 и шайба EPDM',P0.clone().add(new THREE.Vector3(0,1.7,0)).toArray(),[0,8,0],g=>{g.position.copy(P0);cylAB(g,new THREE.Vector3(0,0.3,0),new THREE.Vector3(0,1.5,0),0.15,mMetal);mesh(g,gCyl,mBlack,0,1.17,0).scale.set(0.5,0.1,0.5);mesh(g,gCyl,mMetal,0,1.35,0).scale.set(0.38,0.22,0.38)});
+ add('Панель 3 мм с плёнкой',P0.clone().add(perp.clone().multiplyScalar(5)).add(new THREE.Vector3(0,rr+0.4+tt,0)).toArray(),[0,5,0],g=>{
+  const geo=new THREE.CylinderGeometry(5.3,5.3,tt,6),t=new THREE.Mesh(geo,mTileDemo);t.position.copy(P0).add(perp.clone().multiplyScalar(4.59));t.position.y+=rr+0.35+tt/2;
+  t.rotation.y=Math.atan2(perp.x,perp.z)-Math.PI/6;g.add(t);const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x8a6fd8}));e.position.copy(t.position);e.rotation.copy(t.rotation);g.add(e)});
+ add('Подвесной элемент',[1.4,-12,0],[0,-9,0],g=>{cylAB(g,new THREE.Vector3(0,-nr-0.1,0),new THREE.Vector3(0,-2.6,0),0.18,mMetal);mesh(g,new THREE.TorusGeometry(0.4,0.1,8,16),mMetal,0,-3,0);cylAB(g,new THREE.Vector3(0,-3.4,0),new THREE.Vector3(0,-5.6,0),0.05,mWire);mesh(g,gCyl,mMetal,0,-5.9,0).scale.set(0.16,0.7,0.16);const c=mesh(g,gCry,mCry,0,-11.9,0);c.scale.set(1.4,10.8,1.4);c.material=mCry});
+ const ax=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-19,0),new THREE.Vector3(0,19,0)]);
+ const line=new THREE.Line(ax,new THREE.LineDashedMaterial({color:0x8a85a8,dashSize:0.8,gapSize:0.6}));line.computeLineDistances();gN.add(line);
+ pinsEl.innerHTML='';pinEls=parts.map((p,i)=>{const d=document.createElement('div');d.className='pin';d.textContent=i+1;pinsEl.appendChild(d);return d});
+ applyExplode();
+}
+function applyExplode(){
+ parts.forEach(p=>{
+  if(p.radial){p.g.position.set(0,0,0);p.g.children.forEach((c,i)=>{const a=i*2*Math.PI/3;c.position.set(Math.cos(a)*xr*5,0,Math.sin(a)*xr*5)})}
+  else p.g.position.copy(p.ex).multiplyScalar(xr)});
+}
+const pv=new THREE.Vector3();
+function updatePins(){
+ const w=glEl.clientWidth,h=glEl.clientHeight;
+ parts.forEach((p,i)=>{pv.copy(p.anchor).add(p.radial?new THREE.Vector3(0,0,0):p.ex.clone().multiplyScalar(xr));pv.project(cam);
+  const el=pinEls[i];if(!el)return;el.style.display=pv.z<1&&view==='node'?'block':'none';el.style.left=((pv.x+1)/2*w)+'px';el.style.top=((1-pv.y)/2*h)+'px'})
+}
+function resize(){const w=glEl.clientWidth||300,h=glEl.clientHeight||300;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(glEl);
+function loop(){renderer.setAnimationLoop((t,fr)=>{const xrOn=renderer.xr.isPresenting;if(!xrOn)orbit.update();(window.__frame||[]).forEach(f=>f(t,fr));renderer.render(scene,cam);if(view==='node'&&!xrOn)updatePins()})}
+/* ===== ИНТЕРФЕЙС: параметры, поля, графики, инженерный лист, виды ===== */
+const $=id=>document.getElementById(id);
+const ENV=[['flat','плоская (без спада)'],['smooth','сглаженный спад к кромке'],['cos','косинусный спад'],['lin','линейный спад'],['para','парабола, макс. в центре'],['ipara','парабола, макс. у кромок']];
+const FALL=[['smooth','плавный'],['lin','линейный'],['gauss','гауссов'],['inv','дальнодействующий']];
+const GROUPS=[
+ {id:'size',t:'Габариты и сетка',open:1,f:[['Lx','Длина по X','r',1.5,8,0.1,'м'],['Ly','Ширина по Y','r',1.5,6,0.1,'м'],['cell','Размер ячейки (R шестиугольника)','r',80,300,5,'мм'],['detail','Масштаб деталей на виде','r',1,4,0.1,'×']]},
+ {id:'pat',t:'Паттерн сетки',open:1,f:[['pattern','Паттерн','s',[['hex','шестиугольник'],['square','квадрат'],['rhomb','ромб'],['tri','треугольник'],['voronoi','Вороной от аттракторов']]],['pRot','Поворот сетки','r',-90,90,1,'°'],['rhAng','Угол ромба','r',35,89,1,'°'],['vDens','Сгущение Вороного у аттракторов','r',0,0.9,0.01,''],['vRelax','Релаксация Вороного','r',0,4,1,''],['vSeed','Зерно Вороного','r',1,99,1,''],['vMerge','Мин. длина ребра Вороного','r',2,30,1,'мм']],note:'Вороной сгущает ячейки у аттракторов, остальные паттерны остаются регулярными. Размер ячейки у квадрата, ромба и треугольника пересчитывается из R.'},
+ {id:'fields',t:'Силовые поля',open:1,fields:1,f:[['fOn','Поля включены','c'],['fGain','Общая сила','r',0,2,0.05,''],['fShift','Предел сдвига панели, ячеек','r',0,3,0.05,''],['kMin','Мин. масштаб панели','r',0.1,1,0.01,''],['qStep','Квантование размера панели','r',0,25,1,'%']]},
+ {id:'surf',t:'Поверхность и эпюры',f:[['amp','Амплитуда волн A','r',0,0.6,0.01,'м'],['fx','Частота по X','r',0.3,4,0.05,''],['fy','Частота по Y','r',0.3,4,0.05,''],['ph','Фаза','r',0,6.28,0.05,'рад'],['tw','Скручивание','r',-2,2,0.05,''],['fall','Ширина спада у кромки','r',0.05,1,0.01,''],['envX','Эпюра амплитуды по X','s',ENV],['envY','Эпюра амплитуды по Y','s',ENV]]},
+ {id:'ext',t:'Точки минимума и максимума',ext:1},
+ {id:'form',t:'Формула высоты z(x, y)',formula:1},
+ {id:'hang',t:'Подвесные элементы',f:[['hMode','Где подвешивать','s',[['lows','в нижних точках поверхности'],['uniform','равномерно, случайно'],['edge','по кромке']]],['hDens','Плотность','r',0.02,0.4,0.01,''],['hL','Базовая длина L','r',0.1,1.2,0.01,'м'],['hD','Диаметр кристалла','r',20,80,1,'мм'],['hFormula','Длина = f(x, y, z, depth, r, rnd, L, zn, fld)','t'],['seed','Случайное зерно','r',1,99,1,'']],err:'errH'},
+ {id:'node',t:'Узлы и крепёж',f:[['rodD','Диаметр стержня','r',4,16,0.5,'мм'],['nodeD','Диаметр шарового узла','r',14,40,1,'мм'],['tileT','Толщина панели','r',2,8,0.5,'мм'],['inset','Размер панели в ячейке','r',0.8,1,0.01,''],['every','Шаг мастер-узлов (в ячейках)','r',2,6,1,''],['drop','Зазор до плиты сверху','r',0.3,1.5,0.05,'м'],['wll','Рабочая нагрузка подвеса WLL','r',5,60,1,'кг'],['lim','Допуск непланарности','r',1,20,0.5,'мм']]},
+ {id:'view',t:'Вид и проверки',open:1,f:[['panelMode','Панели','s',[['flat','плоские (плоскость наилучшего приближения)'],['facet','по узлам (фасеточные)']]],['colorMode','Окраска','s',[['iri','переливы'],['plan','карта непланарности'],['z','карта высот'],['field','карта влияния полей']]],['ring','Размер фрагмента (колец ячеек)','r',1,4,1,''],['show.panel','Панели','c'],['show.rod','Стержни','c'],['show.node','Узлы','c'],['show.crys','Подвесные кристаллы','c'],['show.hang','Тросовые подвесы','c'],['show.slab','Плита перекрытия','c']],presets:1}
+];
+function getP(path){return path.split('.').reduce((o,k)=>o[k],P)}
+function setP(path,v){const a=path.split('.');const l=a.pop();a.reduce((o,k)=>o[k],P)[l]=v}
+function fmt(v){return Math.abs(v)>=100?v.toFixed(0):Math.abs(v)>=10?v.toFixed(1):v.toFixed(2)}
+function buildRail(){
+ let h='';
+ for(const g of GROUPS){
+  h+=`<details id="g_${g.id}"${g.open?' open':''}><summary>${g.t}</summary><div class="g">`;
+  if(g.f)for(const f of g.f){const [k,l,ty,a,b,c,u]=f,id='c_'+k.replace('.','_');
+   if(ty==='r')h+=`<div class="f"><label for="${id}">${l}</label><output id="o_${k.replace('.','_')}" data-u="${u}"></output><input type="range" id="${id}" data-k="${k}" min="${a}" max="${b}" step="${c}"></div>`;
+   else if(ty==='s')h+=`<div class="f"><label for="${id}">${l}</label><span></span><select id="${id}" data-k="${k}">${a.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`;
+   else if(ty==='c')h+=`<div class="f ck"><input type="checkbox" id="${id}" data-k="${k}"><label for="${id}">${l}</label></div>`;
+   else h+=`<div class="f"><label for="${id}">${l}</label><span></span><input type="text" id="${id}" data-k="${k}" spellcheck="false"></div>`}
+  if(g.note)h+=`<p class="hint">${g.note}</p>`;
+  if(g.fields)h+=`<div class="btns"><button type="button" class="btn pri" data-add="point">+ Точка</button><button type="button" class="btn pri" data-add="line">+ Линия</button><button type="button" class="btn pri" data-add="bezier">+ Безье</button></div><div id="fieldList" class="flist"></div><div id="fieldEd"></div>`;
+  if(g.err)h+=`<div class="err" id="${g.err}"></div><p class="hint">Доступны sin, cos, abs, sqrt, pow, exp, min, max, PI. depth = 0…1 (1 — самая нижняя точка), rnd = 0…1, fld = влияние полей 0…1.</p>`;
+  if(g.ext)h+=`<div id="extList"></div><p class="hint">Максимум тянет поверхность к плите, минимум опускает вниз. Радиус — ширина колокола Гаусса.</p>`;
+  if(g.formula)h+=`<div class="f ck"><input type="checkbox" id="c_useF" data-k="useF"><label for="c_useF">Использовать свою формулу</label></div><div class="f"><label for="c_formula">z = …</label><span></span><textarea id="c_formula" data-k="formula" rows="3" spellcheck="false"></textarea></div><div class="err" id="errF"></div><p class="hint">Переменные: x, y (м), xn, yn (−1…1), r, A, Lx, Ly, base (волны + экстремумы), env (эпюра). Пример седла: 0.35*(xn*xn - yn*yn)</p>`;
+  if(g.presets)h+=`<div class="btns" id="presets"><button class="btn" data-p="wave">Волна</button><button class="btn" data-p="ref">Как на референсе</button><button class="btn" data-p="saddle">Седло</button><button class="btn" data-p="dome">Купол</button><button class="btn" data-p="voro">Вороной</button></div><div class="btns"><button class="btn pri" id="copyJ">Параметры JSON</button></div><textarea id="json" hidden readonly></textarea>`;
+  h+='</div></details>'}
+ $('rail').innerHTML=h;
+}
+function syncUI(){
+ document.querySelectorAll('#rail [data-k]').forEach(el=>{const k=el.dataset.k,v=getP(k);
+  if(el.type==='checkbox')el.checked=!!v;else el.value=v;
+  const o=$('o_'+k.replace('.','_'));if(o)o.textContent=fmt(+v)+(o.dataset.u?' '+o.dataset.u:'')});
+ renderExt();renderFields();
+}
+function renderExt(){
+ $('extList').innerHTML='<div class="ext"><span class="h">тип</span><span class="h">x, м</span><span class="h">y, м</span><span class="h">высота</span><span class="h">радиус</span><span></span></div>'+
+ P.ext.map((e,i)=>`<div class="ext"><select data-i="${i}" data-f="t" aria-label="Тип"><option value="max"${e.t==='max'?' selected':''}>макс +</option><option value="min"${e.t==='min'?' selected':''}>мин −</option></select>${['x','y','h','r'].map(f=>`<input type="number" step="0.05" data-i="${i}" data-f="${f}" value="${e[f]}" aria-label="${f}">`).join('')}<button data-del="${i}" aria-label="Удалить точку">×</button></div>`).join('')+
+ (P.ext.length<8?'<div class="btns"><button class="btn" id="addExt">+ точка</button></div>':'');
+}
+
+/* ---- силовые поля: список и редактор ---- */
+const MINPTS={point:1,line:2,bezier:3};
+function renderFields(){
+ const list=$('fieldList'),ed=$('fieldEd');if(!list)return;
+ list.innerHTML=P.fields.map((f,i)=>`<div class="frow${i===sel.fi?' on':''}"><button type="button" class="fsel" data-sel="${i}" aria-pressed="${i===sel.fi}"><i style="background:${KIND[f.kind].col}"></i><span>${KIND[f.kind].n} · ${FTYPE[f.type]} ${i+1}</span></button><button type="button" class="fdel" data-fdel="${i}" aria-label="Удалить поле ${i+1}">×</button></div>`).join('')||'<p class="hint">Полей нет. Добавьте точку, линию или кривую.</p>';
+ const f=P.fields[sel.fi];
+ if(!f){ed.innerHTML='';return}
+ const R=(k,l,mn,mx,st,u)=>`<div class="f"><label for="fk_${k}">${l}</label><output id="fo_${k}">${fmt(f[k])}${u}</output><input type="range" id="fk_${k}" data-fk="${k}" min="${mn}" max="${mx}" step="${st}" value="${f[k]}"></div>`;
+ const pts=f.pts.map((p,i)=>`<div class="pt${i===sel.pi?' on':''}"><button type="button" class="btn" data-psel="${i}">${f.type==='point'?'Точка':'Т'+(i+1)}</button>${['x','y','z'].map((a,j)=>`<input type="number" step="0.05" data-fp="${a}" data-pi="${i}" value="${p[j].toFixed(2)}" aria-label="${a}, точка ${i+1}">`).join('')}</div>`).join('');
+ ed.innerHTML=`<div class="fed">
+ <div class="f"><label for="fk_kind">Тип силы</label><span></span><select id="fk_kind" data-fk="kind">${Object.keys(KIND).map(k=>`<option value="${k}"${k===f.kind?' selected':''}>${KIND[k].n}</option>`).join('')}</select></div>
+ <div class="f"><label for="fk_fall">Спад влияния</label><span></span><select id="fk_fall" data-fk="fall">${FALL.map(o=>`<option value="${o[0]}"${o[0]===f.fall?' selected':''}>${o[1]}</option>`).join('')}</select></div>
+ ${R('str','Интенсивность',0,2,0.05,'')}${R('R','Радиус влияния',0.1,4,0.05,' м')}
+ ${R('gm','Притяжение (+) / отталкивание (−)',-1,1,0.05,'')}${R('go','Вихрь вокруг поля, °',-180,180,5,'°')}${R('gr','Скручивание панелей, °',-180,180,5,'°')}${R('gs','Размер панелей: сжатие (+) / рост (−)',-1,1,0.05,'')}
+ <div class="hl">Координаты, м (x, y, высота)</div>${pts}
+ <div class="btns">${f.type!=='point'?`<button type="button" class="btn" data-padd>+ точка</button><button type="button" class="btn" data-pdel>− точка</button><button type="button" class="btn" data-pall>Вся кривая</button>`:''}</div>
+ <p class="hint">Стрелки гизмо двигают точку в 3D на вкладке «Поля», на плане точки тянутся мышью. «Вся кривая» включает поворот и масштаб целиком. Высота поля меняет расстояние до панелей: чем выше точка, тем слабее сдвиг в плоскости.</p></div>`;
+}
+function syncCoordInputs(){
+ const f=P.fields[sel.fi];if(!f)return;
+ document.querySelectorAll('#fieldEd [data-fp]').forEach(el=>{const p=f.pts[+el.dataset.pi];if(p&&document.activeElement!==el)el.value=p['xyz'.indexOf(el.dataset.fp)].toFixed(2)});
+}
+function addField(type){
+ if(P.fields.length>=8)return;
+ const cx=F.x,cy=F.y,z=(x,y)=>surf(x,y)+0.05;
+ let pts;
+ if(type==='point')pts=[[cx,cy,z(cx,cy)]];
+ else if(type==='line')pts=[[-0.6,0],[-0.3,0.2],[0,0],[0.3,-0.2],[0.6,0]].map(p=>[cx+p[0],cy+p[1],z(cx+p[0],cy+p[1])]);
+ else pts=[[-0.8,-0.3],[-0.3,0.5],[0.3,-0.5],[0.8,0.3]].map(p=>[cx+p[0],cy+p[1],z(cx+p[0],cy+p[1])]);
+ P.fields.push(mkField(type,'attract',pts,1));
+ selectField(P.fields.length-1,type==='point'?0:-1);schedule();
+}
+function fieldClick(t){
+ const f=P.fields[sel.fi];
+ if(t.dataset.add)addField(t.dataset.add);
+ else if(t.dataset.sel!==undefined){const i=+t.dataset.sel;selectField(i,P.fields[i].type==='point'?0:-1)}
+ else if(t.dataset.fdel!==undefined){P.fields.splice(+t.dataset.fdel,1);sel.fi=Math.min(sel.fi,Math.max(0,P.fields.length-1));sel.pi=P.fields[sel.fi]&&P.fields[sel.fi].type==='point'?0:-1;buildHelpers();renderFields();schedule()}
+ else if(t.dataset.psel!==undefined)selectField(sel.fi,+t.dataset.psel);
+ else if(t.dataset.pall!==undefined)selectField(sel.fi,-1);
+ else if(t.dataset.padd!==undefined&&f&&f.pts.length<8){
+  const a=f.pts[f.pts.length-1],b=f.pts[f.pts.length-2]||[a[0]-0.3,a[1],a[2]],np=[a[0]+(a[0]-b[0])*0.8,a[1]+(a[1]-b[1])*0.8,a[2]];
+  f.pts.push(np);selectField(sel.fi,f.pts.length-1);schedule()}
+ else if(t.dataset.pdel!==undefined&&f&&f.pts.length>MINPTS[f.type]){
+  f.pts.pop();selectField(sel.fi,Math.min(sel.pi,f.pts.length-1));schedule()}
+}
+function fieldInput(t){
+ const f=P.fields[sel.fi];if(!f)return;
+ if(t.dataset.fk){
+  const k=t.dataset.fk;
+  if(k==='kind'){f.kind=t.value;const p=KIND[t.value];f.gm=p.gm;f.go=p.go;f.gr=p.gr;f.gs=p.gs;buildHelpers();renderFields();schedule()}
+  else if(k==='fall'){f.fall=t.value;schedule()}
+  else{f[k]=parseFloat(t.value);const o=$('fo_'+k);if(o)o.textContent=fmt(f[k])+(k==='R'?' м':(k==='go'||k==='gr')?'°':'');syncHelpers();schedule()}}
+ else if(t.dataset.fp){f.pts[+t.dataset.pi]['xyz'.indexOf(t.dataset.fp)]=parseFloat(t.value)||0;syncHelpers();schedule()}
+}
+
+let pend=false,nodeDirty=true;
+function schedule(k){if(k==='rodD'||k==='nodeD'||k==='tileT')nodeDirty=true;if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;update()})}}
+function hud(){
+ const s=M.st;
+ $('hud').textContent=view==='fields'
+  ?`${PATN[P.pattern]} · ${s.cells} панелей · масштаб ${s.kmin.toFixed(2)}…${s.kmax.toFixed(2)} · пересечений ${s.hit}. Нажмите точку или кривую, тяните стрелки.`
+  :`${PATN[P.pattern]} · ${s.cells} ячеек · ${s.nodes} узлов · ${s.rods} стержней · ${s.cry} кристаллов · z ${s.zmin.toFixed(2)}…${s.zmax.toFixed(2)} м`;
+}
+function update(){
+ compileF();compileH();buildModel();
+ $('errF').textContent=P.useF?customErr:'';$('errH').textContent=hErr;
+ syncHelpers();rebuildCeiling();drawCharts();hud();
+ if(view==='eng')renderEng();
+ if(view==='node'){if(nodeDirty){buildNode();nodeDirty=false}renderLegend()}
+}
+const PRESETS={
+ wave:{},
+ ref:{amp:0.14,fx:1.1,fy:0.9,tw:0.7,fall:0.35,ext:[{t:'max',x:0,y:0,h:0.2,r:1.4},{t:'min',x:-1.1,y:0.6,h:0.25,r:1.0},{t:'min',x:1.1,y:-0.5,h:0.25,r:1.1}]},
+ saddle:{amp:0.05,ext:[],useF:true,formula:'base + 0.32*(xn*xn - yn*yn)'},
+ dome:{amp:0.04,ext:[],useF:true,formula:'base + 0.4*exp(-r*r/1.2) - 0.1'},
+ voro:{pattern:'voronoi'}
+};
+function applyPreset(n){
+ Object.assign(P,JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(PRESETS[n])));
+ sel={fi:0,pi:0};buildHelpers();syncUI();schedule()}
+function bindRail(){
+ const rail=$('rail');
+ rail.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.k){const k=t.dataset.k;let v=t.type==='checkbox'?t.checked:t.type==='range'?parseFloat(t.value):t.value;setP(k,v);
+   const o=$('o_'+k.replace('.','_'));if(o)o.textContent=fmt(+v)+(o.dataset.u?' '+o.dataset.u:'');schedule(k)}
+  else if(t.dataset.f){const e2=P.ext[+t.dataset.i];e2[t.dataset.f]=t.dataset.f==='t'?t.value:(parseFloat(t.value)||0);schedule()}
+  else if(t.dataset.fk||t.dataset.fp)fieldInput(t)});
+ rail.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.del!==undefined){P.ext.splice(+t.dataset.del,1);renderExt();schedule()}
+  else if(t.id==='addExt'){P.ext.push({t:'max',x:0,y:0,h:0.2,r:1});renderExt();schedule()}
+  else if(t.dataset.p)applyPreset(t.dataset.p);
+  else if(t.id==='copyJ'){const j=$('json');j.value=JSON.stringify({params:P,focus:F});j.hidden=false;j.select();try{navigator.clipboard.writeText(j.value).catch(()=>{})}catch(err){}}
+  else fieldClick(t)});
+}
+/* ---- графики ---- */
+const planEl=$('plan'),profEl=$('prof');
+function fit(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(2,Math.round(r.width*d));cv.height=Math.max(2,Math.round(r.height*d));const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);return{g,w:r.width,h:r.height}}
+function planGeom(w,h){const sc=Math.min((w-16)/P.Lx,(h-34)/P.Ly);return{sc,ox:w/2,oy:(h+16)/2}}
+function drawPlan(){
+ const{g,w,h}=fit(planEl);if(!M)return;const{sc,ox,oy}=planGeom(w,h),N=M.nodes,zr=(M.zmax-M.zmin)||1;
+ const X=x=>x*sc+ox,Y=y=>-y*sc+oy,line=css('--cv-bg'),ink=css('--ink');
+ const path=pts=>{g.beginPath();pts.forEach((p,k)=>{k?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))});g.closePath()};
+ for(const c of M.cells){
+  const base=c.v.map(i=>[N[i].x,N[i].y]);
+  if(P.fOn){path(base);g.strokeStyle=css('--line');g.lineWidth=0.6;g.stroke()}
+  path(P.fOn?tileVerts(c).pts:base);
+  if(P.colorMode==='plan'){const r=clamp(c.dev/(P.lim*1.6),0,1);g.fillStyle=`hsl(${150-150*r} 60% 52%)`}
+  else if(P.colorMode==='field'){const f=clamp(c.fld,0,1);g.fillStyle=`hsl(${265-250*f} ${40+40*f}% ${80-26*f}%)`}
+  else g.fillStyle=`hsl(${215+115*clamp((c.c[2]-M.zmin)/zr,0,1)} 55% 62%)`;
+  g.fill();const hit=c.hit&&P.fOn;g.strokeStyle=hit?'#e5483d':line;g.lineWidth=hit?1.6:0.8;g.stroke()}
+ g.strokeStyle=ink;g.lineWidth=1;g.strokeRect(X(-P.Lx/2),Y(P.Ly/2),P.Lx*sc,P.Ly*sc);
+ for(const e of P.ext){g.strokeStyle=ink;g.setLineDash([3,3]);g.beginPath();g.arc(X(e.x),Y(e.y),e.r/2*sc,0,7);g.stroke();g.setLineDash([]);
+  g.fillStyle=ink;g.font='600 12px '+css('--f-m');g.textAlign='center';g.textBaseline='middle';g.fillText(e.t==='max'?'+':'−',X(e.x),Y(e.y))}
+ g.fillStyle=css('--rose');for(const hh of M.hang){g.beginPath();g.arc(X(N[hh.i].x),Y(N[hh.i].y),2.2,0,7);g.fill()}
+ g.strokeStyle=ink;g.lineWidth=1.4;for(const i of M.prim){g.beginPath();g.arc(X(N[i].x),Y(N[i].y),3.6,0,7);g.stroke()}
+ g.strokeStyle=css('--acc');g.lineWidth=1.4;g.setLineDash([5,3]);g.beginPath();g.moveTo(X(-P.Lx/2),Y(F.y));g.lineTo(X(P.Lx/2),Y(F.y));g.moveTo(X(F.x),Y(-P.Ly/2));g.lineTo(X(F.x),Y(P.Ly/2));g.stroke();g.setLineDash([]);
+ g.beginPath();g.arc(X(F.x),Y(F.y),P.ring*M.dm*sc*1.01,0,7);g.stroke();
+ g.fillStyle=css('--acc');g.beginPath();g.arc(X(F.x),Y(F.y),3.5,0,7);g.fill();
+ // поля
+ P.fields.forEach((f,fi)=>{
+  const col=KIND[f.kind].col,on=fi===sel.fi;
+  g.strokeStyle=col;g.fillStyle=col;g.lineWidth=on?2.4:1.6;
+  if(f.type==='point'&&f.pts[0]){const p=f.pts[0],dz=p[2]-surf(p[0],p[1]),r2=f.R*f.R-dz*dz;
+   if(r2>0){g.setLineDash([4,3]);g.beginPath();g.arc(X(p[0]),Y(p[1]),Math.sqrt(r2)*sc,0,7);g.stroke();g.setLineDash([])}}
+  else{const gm=geomOf(f);g.beginPath();gm.forEach((p,k)=>{k?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))});g.stroke();
+   if(f.type==='bezier'){g.lineWidth=1;g.globalAlpha=0.55;g.setLineDash([3,3]);g.beginPath();f.pts.forEach((p,k)=>{k?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))});g.stroke();g.setLineDash([]);g.globalAlpha=1}}
+  f.pts.forEach((p,pi)=>{const s=on&&pi===sel.pi;g.beginPath();g.arc(X(p[0]),Y(p[1]),s?6.5:4.5,0,7);g.fill();g.lineWidth=s?2:1;g.strokeStyle=css('--cv-bg');g.stroke();g.strokeStyle=col})});
+}
+function drawProf(){
+ const{g,w,h}=fit(profEl);if(!M)return;
+ const pad={l:40,r:12,t:28,b:22},gap=18,cw=(w-pad.l-pad.r-gap)/2,ch=h-pad.t-pad.b;
+ const lo=Math.min(M.zmin,-P.amp)-0.05,hi=Math.max(M.zmax,P.amp)+0.05;
+ const panels=[{x0:pad.l,L:P.Lx,f:t=>surf(t,F.y),env:t=>envAt(t,F.y),name:`z(x) при y = ${F.y.toFixed(2)}`,ex:e=>e.x},{x0:pad.l+cw+gap+10,L:P.Ly,f:t=>surf(F.x,t),env:t=>envAt(F.x,t),name:`z(y) при x = ${F.x.toFixed(2)}`,ex:e=>e.y}];
+ g.font='10px '+css('--f-m');
+ panels.forEach((p,pi)=>{
+  const pw=pi?cw-10:cw,X=t=>p.x0+(t+p.L/2)/p.L*pw,Y=z=>pad.t+(1-(z-lo)/(hi-lo))*ch;
+  g.strokeStyle=css('--line');g.lineWidth=1;g.fillStyle=css('--mut');g.textAlign='right';g.textBaseline='middle';
+  for(let k=0;k<=3;k++){const z=lo+(hi-lo)*k/3;g.beginPath();g.moveTo(p.x0,Y(z));g.lineTo(p.x0+pw,Y(z));g.stroke();g.fillText(z.toFixed(2),p.x0-5,Y(z))}
+  g.strokeStyle=css('--mut');g.beginPath();g.moveTo(p.x0,Y(0));g.lineTo(p.x0+pw,Y(0));g.stroke();
+  g.textAlign='center';g.textBaseline='top';[-p.L/2,0,p.L/2].forEach(t=>g.fillText(t.toFixed(1),X(t),Y(lo)+4));
+  g.setLineDash([4,3]);g.strokeStyle=css('--ice');g.lineWidth=1.2;
+  for(const sg of [1,-1]){g.beginPath();for(let i=0;i<=100;i++){const t=-p.L/2+p.L*i/100,z=sg*P.amp*p.env(t);i?g.lineTo(X(t),Y(z)):g.moveTo(X(t),Y(z))}g.stroke()}
+  g.setLineDash([]);
+  g.strokeStyle=css('--acc');g.lineWidth=2.2;g.beginPath();for(let i=0;i<=160;i++){const t=-p.L/2+p.L*i/160,z=p.f(t);i?g.lineTo(X(t),Y(z)):g.moveTo(X(t),Y(z))}g.stroke();
+  for(const e of P.ext){const t=p.ex(e);if(Math.abs(t)<=p.L/2){g.fillStyle=css('--rose');g.beginPath();g.arc(X(t),Y(p.f(t)),3.4,0,7);g.fill()}}
+  g.fillStyle=css('--ink');g.textAlign='left';g.textBaseline='alphabetic';g.fillText(p.name+'  ·  пунктир — ±A·эпюра',p.x0,pad.t-8);
+ });
+}
+function drawCharts(){drawPlan();drawProf()}
+/* план: перетаскивание точек полей, клик задаёт фокус */
+let pdrag=null;
+function planPt(ev){const r=planEl.getBoundingClientRect(),{sc,ox,oy}=planGeom(r.width,r.height),mx=ev.clientX-r.left,my=ev.clientY-r.top;return{mx,my,sc,ox,oy,x:(mx-ox)/sc,y:-(my-oy)/sc}}
+planEl.addEventListener('pointerdown',ev=>{
+ const q=planPt(ev);let best=null,bd=11;
+ P.fields.forEach((f,fi)=>f.pts.forEach((p,pi)=>{const d=Math.hypot(q.mx-(p[0]*q.sc+q.ox),q.my-(-p[1]*q.sc+q.oy));if(d<bd){bd=d;best={fi,pi}}}));
+ if(best){pdrag=best;if(sel.fi!==best.fi||sel.pi!==best.pi)selectField(best.fi,best.pi);try{planEl.setPointerCapture(ev.pointerId)}catch(e){}return}
+ F.x=clamp(q.x,-P.Lx/2,P.Lx/2);F.y=clamp(q.y,-P.Ly/2,P.Ly/2);
+ if(view==='fragment'){rebuildCeiling();frame('fragment')}
+ drawCharts()});
+planEl.addEventListener('pointermove',ev=>{
+ if(!pdrag)return;const f=P.fields[pdrag.fi];if(!f||!f.pts[pdrag.pi])return;
+ const q=planPt(ev),p=f.pts[pdrag.pi];p[0]=clamp(q.x,-P.Lx/2-0.5,P.Lx/2+0.5);p[1]=clamp(q.y,-P.Ly/2-0.5,P.Ly/2+0.5);
+ syncHelpers();syncCoordInputs();schedule()});
+planEl.addEventListener('pointerup',()=>{pdrag=null});
+planEl.addEventListener('pointercancel',()=>{pdrag=null});
+new ResizeObserver(()=>drawCharts()).observe(planEl.parentElement);
+new ResizeObserver(()=>drawCharts()).observe(profEl.parentElement);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(drawCharts,30));
+new MutationObserver(()=>setTimeout(drawCharts,30)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---- легенда узла ---- */
+const L={hilti:'https://www.hilti.co.uk/content/hilti/E1/GB/en/engineering/software/anchor-design-software.html',grip:'https://www.gripple.com/us/products/wire-suspension/',mero:'https://www.mero.com.sg/?p=374',acr:'https://www.acrylite.co/resources/knowledge-base/article/what-is-the-minimum-raduis-acrylite-acrylic-sheet-can-be-cold-bent',m3:'https://www.3mindia.in/3M/en_IN/p/dc/v000096553/',en:'https://genorma.com/en/standards/en-13964-2014/amp',kang:'https://food4rhino.com/en/app/kangaroo-physics',planar:'https://food4rhino.com/en/resource/planar-ngon',kar:'https://karamba3d.com/',sf:'https://en.wikipedia.org/wiki/Space_frame',pat:'https://patents.google.com/patent/US4371279',dl:'https://www.dlubal.com/en/img/020217'};
+const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+function nodeSpecs(){return[
+ ['Плита и анкер','Постустановочный анкер, размер подбирается расчётом',a(L.hilti,'Hilti PROFIS Engineering')],
+ ['Тросовый подвес',`Трос Ø2–3 мм с регулятором длины, WLL ${P.wll} кг`,a(L.grip,'Gripple')],
+ ['Проушина и обжим','Коуш и обжимная втулка на нижнем конце троса',''],
+ ['Мастер-узел',`Шар Ø${P.nodeD} мм, порты: 3 стержня, верх, низ`,a(L.mero,'MERO KK')+' · '+a(L.pat,'патент')],
+ ['Стержни с муфтами',`Трубка Ø${P.rodD}×1 мм, резьбовые втулки в торцах`,a(L.sf,'Space frame')],
+ ['Седло-клипса','Нерж. лист 1 мм, защёлка на стержне, 3 на панель',''],
+ ['Винт M3 и шайба EPDM','Шайба гасит перекос и вибрацию',''],
+ ['Панель с плёнкой',`Акрил ${P.tileT} мм, дихроичная плёнка`,a(L.m3,'3M Dichroic')+' · '+a(L.acr,'изгиб акрила')],
+ ['Подвесной элемент','Ушко M4, микротрос Ø1, обжим, кристалл','']]}
+function renderLegend(){$('legend').innerHTML='<ol>'+nodeSpecs().map((s,i)=>`<li><span class="n">${i+1}</span><span><b>${s[0]}</b><span class="sp">${s[1]}</span>${s[2]?`<span class="sp">${s[2]}</span>`:''}</span></li>`).join('')+'</ol><p class="hint" style="margin-top:8px">Размеры показаны в масштабе узла, длины троса и кристалла сокращены.</p>'}
+
+/* ---- инженерный лист ---- */
+const pill=(c,t)=>`<span class="pill ${c}">${t}</span>`;
+const PNOTE={
+ hex:'В узле сходятся 3 стержня. Шарнирная сеть без диагоналей подвижна, поэтому нужны жёсткие стыки стержней с узлом или периметральные тросы.',
+ square:'В узле сходятся 4 стержня. Квадратная сеть сдвигается как параллелограмм, нужны диагональные тросы или жёсткие узлы.',
+ rhomb:'В узле сходятся 4 стержня. Ромбическая сеть сдвигается по длинной диагонали, нужны диагонали или жёсткие узлы.',
+ tri:'В узле до 6 стержней. Треугольная сеть жёсткая без диагоналей, но стержней и узлов у неё больше всего.',
+ voronoi:'В узле обычно 3 стержня, но длины и углы у всех разные. Каждый стержень маркируется, узлы с произвольными углами портов проще печатать или фрезеровать.'};
+function renderEng(){
+ const s=M.st,hl=M.hang.map(h=>h.len),hmin=hl.length?Math.min(...hl)*1000:0,hmax=hl.length?Math.max(...hl)*1000:0;
+ const pd=s.over===0?pill('ok','в допуске'):pill('warn',`${s.over} из ${s.cells} выше допуска`);
+ const cold=s.devMax<=s.cold?pill('ok','панель не ломается'):pill('bad','нужна планаризация или разбивка');
+ const sl=s.slope<=35?pill('ok','норма'):s.slope<=45?pill('warn','крутовато'):pill('bad','слишком круто');
+ const ut=s.util<=0.7?pill('ok',Math.round(s.util*100)+'%'):s.util<=1?pill('warn',Math.round(s.util*100)+'%'):pill('bad',Math.round(s.util*100)+'%');
+ const cl=s.classes<=20?pill('ok','мало'):s.classes<=40?pill('warn','много'):pill('bad','очень много');
+ const hitP=!P.fOn?pill('ok','поля выключены'):s.hit===0?pill('ok','нет'):s.hit<=s.cells*0.05?pill('warn',s.hit+' панелей'):pill('bad',s.hit+' панелей');
+ const row=(n,v,st)=>`<tr><td>${n}</td><td class="v">${v}</td><td>${st||''}</td></tr>`;
+ const q=P.qStep>0?P.qStep+'%':'1%';
+ const tri=P.pattern==='tri';
+ $('eng').innerHTML=`
+<h2>Расчёт по текущим параметрам</h2>
+<div class="tw"><table><thead><tr><th>Показатель</th><th>Значение</th><th>Оценка</th></tr></thead><tbody>
+${row('Паттерн',PATN[P.pattern])}
+${row('Ячеек / узлов / стержней',`${s.cells} / ${s.nodes} / ${s.rods}`)}
+${row('Стержней в узле, макс / среднее',`${s.valMax} / ${s.valAvg.toFixed(1)}`)}
+${row('Длина стержня, мин…макс',`${s.lmin.toFixed(0)}…${s.lmax.toFixed(0)} мм`)}
+${row('Типоразмеров стержня (шаг 2 мм)',s.classes,cl)}
+${row('Макс. уклон стержня',s.slope.toFixed(0)+'°',sl)}
+${row('Непланарность ячейки, макс / средняя',`${s.devMax.toFixed(1)} / ${s.devMean.toFixed(1)} мм`,pd)}
+${row('Допуск холодного изгиба акрила (R ≥ 330·t)',`${s.cold.toFixed(1)} мм`,cold)}
+${row('Силовые поля',P.fOn?`${P.fields.length} шт, общая сила ${P.fGain.toFixed(2)}`:'выключены')}
+${row('Масштаб панели, мин…макс',`${s.kmin.toFixed(2)}…${s.kmax.toFixed(2)}`)}
+${row('Макс. поворот / сдвиг панели',`${s.thmax.toFixed(0)}° / ${s.shmax.toFixed(0)} мм`)}
+${row('Пересечения панелей (оценка)',s.hit,hitP)}
+${row('Размеров панели при шаге '+q,s.sizes)}
+${row('Масса: стержни / узлы / панели / кристаллы',`${s.mRod.toFixed(1)} / ${s.mNode.toFixed(1)} / ${s.mTile.toFixed(1)} / ${s.mCry.toFixed(1)} кг`)}
+${row('Итого с крепежом (+15%)',`${s.mTot.toFixed(0)} кг, ${s.perM2.toFixed(1)} кг/м²`)}
+${row('Мастер-подвесов',`${s.prim} шт, минимум по нагрузке ${s.need}`,s.prim>=s.need?pill('ok','достаточно'):pill('bad','мало'))}
+${row('Нагрузка на подвес (×1,5 динамика)',`${s.load.toFixed(1)} кг при WLL ${s.wll} кг`,ut)}
+${row('Макс. длина троса',`${(s.cableMax*1000).toFixed(0)} мм`)}
+</tbody></table></div>
+<p class="hint" style="margin-top:8px">Оценка ориентировочная: плотности 2700 (алюминий) и 1190 кг/м³ (акрил), кристалл считается сплошным. Пересечения панелей считаются по вписанной и описанной окружностям ячеек. Для проекта нужен расчёт по паспортам изготовителей и местным нормам, например в ${a(L.kar,'Karamba3D')}.</p>
+
+<h2>Ключевые инженерные решения</h2>
+<div class="cols">
+<div class="card"><h3>1. Четыре уровня</h3><p>Плита → тросовые подвесы в мастер-узлах (шаг ${P.every} ячейки) → сеть шаровых узлов и стержней → панели и кристаллы. Каждый уровень регулируется отдельно.</p></div>
+<div class="card"><h3>2. Устойчивость сети</h3><p>${PNOTE[P.pattern]} Проверьте в ${a(L.kar,'Karamba3D')}.</p></div>
+<div class="card"><h3>3. Планарность</h3><p>${tri?'Треугольные панели всегда плоские, это главный довод за такой паттерн на двоякой поверхности.':`На двоякой поверхности многоугольник не плоский. Панель кладётся в плоскость наилучшего приближения, зазоры скрывает вставка ${Math.round((1-P.inset)*100)}%.`} Дихроичная плёнка рассчитана на плоскую основу (${a(L.m3,'3M')}), поэтому ячейки выше допуска делите на треугольники или планаризуйте (${a(L.kang,'Kangaroo')}, ${a(L.planar,'пример')}).</p></div>
+<div class="card"><h3>4. Узел</h3><p>Принцип как у ${a(L.mero,'MERO')}: шар с резьбовыми гранями. Стандартные шары MERO начинаются с Ø49,5 мм, поэтому для Ø${P.nodeD} мм нужен токарный или печатный узел. Грани: до ${s.valMax} стержней, верх (подвес или заглушка), низ (кристалл).</p></div>
+<div class="card"><h3>5. Силовые поля и панели</h3><p>Поля сдвигают, поворачивают и сжимают панели, каркас остаётся на месте. Панель с поворотом или сдвигом висит на центральной стойке-пауке, закреплённой на стержнях своей ячейки. Следите за пересечениями, минимальным размером ${P.kMin.toFixed(2)} и допуском раскроя: квантование размера ${q} даёт ${s.sizes} размеров.</p></div>
+<div class="card"><h3>6. Номенклатура</h3><p>Каждая смена высоты меняет длины стержней. Квантуйте длину до 2–3 мм и маркируйте стержни, сборка идёт по плану с лазерным нивелиром.</p></div>
+<div class="card"><h3>7. Нормы и огонь</h3><p>Подвесные потолки как комплект проверяют по ${a(L.en,'EN 13964')}. Акрил горюч, поэтому проверьте класс пожарной опасности для вашего объекта. Альтернативы: закалённое стекло или негорючий поликарбонат.</p></div>
+</div>
+
+<h2>Спецификация</h2>
+<div class="tw"><table><thead><tr><th>Позиция</th><th>Кол-во</th><th>Параметры</th><th>Готовая подсистема</th></tr></thead><tbody>
+<tr><td>Анкер в плиту</td><td class="v">${s.prim}</td><td>подбор по нагрузке ${s.load.toFixed(1)} кг</td><td>${a(L.hilti,'Hilti PROFIS')}</td></tr>
+<tr><td>Тросовый подвес с регулятором</td><td class="v">${s.prim}</td><td>WLL ${s.wll} кг, длина до ${(s.cableMax*1000).toFixed(0)} мм</td><td>${a(L.grip,'Gripple')}</td></tr>
+<tr><td>Мастер-узел с проушиной</td><td class="v">${s.prim}</td><td>Ø${P.nodeD} мм, порт под глухой винт-проушину</td><td>${a(L.mero,'MERO')}</td></tr>
+<tr><td>Рядовой шаровой узел</td><td class="v">${s.nodes-s.prim}</td><td>Ø${P.nodeD} мм, до ${s.valMax} стержней + верх + низ</td><td>${a(L.pat,'патент US4371279')}</td></tr>
+<tr><td>Стержень</td><td class="v">${s.rods}</td><td>Ø${P.rodD}×1 мм, ${s.lmin.toFixed(0)}…${s.lmax.toFixed(0)} мм, ${s.classes} типоразмеров</td><td>${a(L.sf,'принцип space frame')}</td></tr>
+<tr><td>Седло-клипса (недеформированные панели)</td><td class="v">${Math.max(0,s.cells-s.moved)*3}</td><td>по 3 на панель, нерж. 1 мм</td><td></td></tr>
+<tr><td>Паук-стойка (панели с поворотом, сдвигом или сжатием)</td><td class="v">${s.moved}</td><td>стойка Ø6 мм с лучами на стержни ячейки, шарнир под поворот</td><td></td></tr>
+<tr><td>Винт M3 + шайба EPDM</td><td class="v">${s.cells*3}</td><td>нерж. A2</td><td></td></tr>
+<tr><td>Панель</td><td class="v">${s.cells}</td><td>${PATN[P.pattern]}, средний R ${Math.round(s.rAvg*1000*P.inset)} мм, ${P.tileT} мм, плёнка, размеров ${s.sizes}</td><td>${a(L.acr,'ACRYLITE')} · ${a(L.m3,'3M')}</td></tr>
+<tr><td>Подвесной кристалл</td><td class="v">${s.cry}</td><td>Ø${P.hD} мм, длина ${hmin.toFixed(0)}…${hmax.toFixed(0)} мм</td><td></td></tr>
+</tbody></table></div>
+
+<h2>Определение в Grasshopper по блокам референса</h2>
+<div class="tw"><table><thead><tr><th>Блок</th><th>Компоненты</th></tr></thead><tbody>
+<tr><td>1. Поверхность</td><td>Number Slider (Lx, Ly, A, частоты, скручивание) → Rectangle; высота z задаётся компонентом Expression с формулой из этой страницы</td></tr>
+<tr><td>2. Сетка</td><td>Hexagonal Cells из LunchBox, Quad Grid или Triangular Grid; для Вороного Populate 2D и Voronoi. Delete Duplicate Points с допуском 0,5 мм даёт общие узлы</td></tr>
+<tr><td>3. Деформация</td><td>Construct Point (x, y, z) один раз на узел; ${a(L.kang,'Kangaroo')} Planarize для сложных ячеек</td></tr>
+<tr><td>4. Выдавливание и подвесы</td><td>Sort по Z → Cull Pattern по плотности → Vector Z → Move; профиль Polygon → Extrude → Scale NU по длине</td></tr>
+<tr><td>5. Поля</td><td>Аттрактор: Point, Polyline или Nurbs Curve (Bezier по контрольным точкам). Curve Closest Point → расстояние → Graph Mapper (спад) → Scale, Rotate по нормали панели и Move к ближайшей точке. Для Вороного плотность точек задаёт Populate Geometry с весом по расстоянию</td></tr>
+<tr><td>6. Материалы</td><td>Pipe для стержней, Sphere для узлов, Custom Preview с цветом по нормали</td></tr>
+<tr><td>7. Проверка</td><td>${a(L.kar,'Karamba3D')}: Line to Beam, Support в мастер-узлах, Gravity и Point Load от кристаллов, Assemble, Analyze (пример узла Mero в МКЭ: ${a(L.dl,'Dlubal RFEM')})</td></tr>
+</tbody></table></div>
+
+<h2>Порядок монтажа</h2>
+<ol><li>Разметить лазером точки анкеров, поставить анкеры и тросовые подвесы с запасом по длине.</li><li>Собрать на полу секции 1×1 м: узлы, стержни, клипсы или пауки, панели.</li><li>Поднять секции, зацепить за мастер-узлы, соединить секции по узлам.</li><li>Выставить высоты регуляторами по лазерному нивелиру, затянуть стыки.</li><li>Навесить кристаллы снизу вверх, начиная с самых длинных, и проверить зазоры.</li></ol>
+<p class="hint">Не заменяет проект: анкеры, тросы и огнестойкость подтверждаются расчётом и паспортами изготовителей.</p>`;
+}
+
+/* ---- виды и запуск ---- */
+const VMAP={overview:'overview',fragment:'fragment',fastening:'node',fields:'fields',engineering:'eng'},HASH={overview:'overview',fragment:'fragment',node:'fastening',fields:'fields',eng:'engineering'};
+function setView(v,fromHash){
+ view=v;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',String(VMAP[b.dataset.v]===v)));
+ gC.visible=v!=='node';gN.visible=v==='node';
+ $('legend').hidden=v!=='node';$('xr').hidden=v!=='node';$('eng').hidden=v!=='eng';$('pins').style.display=v==='node'?'':'none';
+ $('gz').hidden=v!=='fields';$('hm').hidden=v!=='fields';
+ $('capPlan').textContent=v==='fragment'?'План · клик переносит фрагмент':v==='fields'?'План · тяните точки полей':'План · клик задаёт точку';
+ if(v==='fields'){const d=$('g_fields');if(d)d.open=true}
+ if(v==='node'){if(nodeDirty){buildNode();nodeDirty=false}renderLegend()}
+ else if(v==='eng'){renderEng()}
+ else rebuildCeiling();
+ applySel();
+ frame(v==='eng'?'overview':v);
+ hud();
+ if(!fromHash&&location.hash!=='#'+HASH[v])location.hash=HASH[v];
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(VMAP[b.dataset.v])});
+window.addEventListener('hashchange',()=>{const v=VMAP[location.hash.slice(1)];if(v&&v!==view)setView(v,true)});
+$('rc').addEventListener('click',()=>frame(view==='eng'?'overview':view));
+$('xrr').addEventListener('input',e=>{xr=parseFloat(e.target.value);applyExplode()});
+$('gzT').addEventListener('click',()=>setGizmoMode('translate'));
+$('gzR').addEventListener('click',()=>setGizmoMode('rotate'));
+$('gzS').addEventListener('click',()=>setGizmoMode('scale'));
+let prevColor='iri';
+$('hm').addEventListener('click',()=>{
+ if(P.colorMode==='field')P.colorMode=prevColor;else{prevColor=P.colorMode;P.colorMode='field'}
+ $('hm').setAttribute('aria-pressed',String(P.colorMode==='field'));syncUI();schedule()});
+buildRail();bindRail();
+compileF();compileH();buildModel();$('errF').textContent=P.useF?customErr:'';$('errH').textContent=hErr;
+resize();
+const v0=VMAP[location.hash.slice(1)]||'overview';
+view=v0;buildHelpers();syncUI();rebuildCeiling();setView(v0,true);drawCharts();loop();
+window.SC={THREE,P,DEF,F,cam,orbit,setView,frame,syncUI,update,renderer,scene,gC,gN,gF,tc,get M(){return M},get view(){return view},hudText:()=>$('hud').textContent,setXr(v){xr=v;$('xrr').value=v;applyExplode()}};
+
+}
+</script>
+
+<script src="driver.js"></script>
+<script src="lib/usdz.js"></script>
+<script src="xr.js"></script>
+</body></html>
